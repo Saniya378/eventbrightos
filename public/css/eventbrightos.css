@@ -1,0 +1,676 @@
+/* ==========================================================================
+   Eventbrightos — Luxury Editorial Event Planning Stylesheet
+   Palette: Deep Navy, Champagne Gold, Warm Cream, Crisp White
+   ========================================================================== */
+
+:root {
+    --eb-navy: #141E33;
+    --eb-navy-deep: #0F1727;
+    --eb-navy-soft: #26334D;
+    --eb-gold: #C8A45D;
+    --eb-gold-hover: #B89249;
+    --eb-gold-light: #DFC184;
+    --eb-cream: #F8F5F0;
+    --eb-white: #FFFFFF;
+    --eb-text-dark: #1A2336;
+    --eb-text-muted: #646D7E;
+    --eb-border: #E8E3DA;
+    --eb-font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --eb-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.eb-body {
+    font-family: var(--eb-font-sans);
+    color: var(--eb-text-dark);
+    background-color: var(--eb-white);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Utilities */
+.eb-bg-white { background-color: var(--eb-white); }
+.eb-bg-cream { background-color: var(--eb-cream); }
+.eb-text-gold { color: var(--eb-gold) !important; }
+.eb-text-gold-light { color: var(--eb-gold-light) !important; }
+.eb-border-subtle { border-color: var(--eb-border) !important; }
+
+.eb-section {
+    padding: 5.5rem 0;
+}
+
+.eb-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--eb-gold);
+}
+
+.eb-section-title {
+    font-family: var(--eb-font-serif);
+    font-weight: 500;
+    font-size: clamp(1.85rem, 3vw, 2.5rem);
+    line-height: 1.2;
+    color: var(--eb-navy);
+    letter-spacing: -0.01em;
+}
+
+.eb-section-subtitle {
+    font-size: 0.96rem;
+    color: var(--eb-text-muted);
+    max-width: 560px;
+}
+
+.eb-body-copy {
+    font-size: 0.95rem;
+    color: var(--eb-text-muted);
+    line-height: 1.75;
+}
+
+/* Buttons & Links */
+.eb-btn-gold {
+    background-color: var(--eb-gold);
+    border: 1px solid var(--eb-gold);
+    color: var(--eb-navy-deep);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.72rem 1.45rem;
+    border-radius: 4px;
+    transition: all 0.22s ease;
+}
+
+.eb-btn-gold:hover,
+.eb-btn-gold:focus {
+    background-color: var(--eb-gold-hover);
+    border-color: var(--eb-gold-hover);
+    color: var(--eb-navy-deep);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(200, 164, 93, 0.28);
+}
+
+.eb-btn-sm {
+    padding: 0.55rem 1.15rem;
+    font-size: 0.8rem;
+}
+
+.eb-btn-outline-light {
+    background-color: rgba(20, 30, 51, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    color: var(--eb-white);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.72rem 1.45rem;
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+    transition: all 0.22s ease;
+}
+
+.eb-btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: var(--eb-white);
+    color: var(--eb-white);
+}
+
+.eb-btn-outline-dark {
+    background-color: transparent;
+    border: 1px solid var(--eb-navy);
+    color: var(--eb-navy);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 0.65rem 1.35rem;
+    border-radius: 4px;
+    transition: all 0.22s ease;
+}
+
+.eb-btn-outline-dark:hover {
+    background-color: var(--eb-navy);
+    color: var(--eb-white);
+}
+
+.eb-text-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--eb-navy);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.eb-text-link:hover {
+    color: var(--eb-gold-hover);
+    border-bottom-color: var(--eb-gold-hover);
+}
+
+/* Navbar */
+.eb-navbar-wrapper {
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--eb-border);
+    transition: box-shadow 0.25s ease;
+}
+
+.eb-navbar-wrapper.is-scrolled {
+    box-shadow: 0 6px 24px rgba(20, 30, 51, 0.06);
+}
+
+.eb-navbar {
+    padding: 0.85rem 0;
+}
+
+.eb-brand-name {
+    font-family: var(--eb-font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--eb-navy);
+    letter-spacing: -0.01em;
+}
+
+.eb-brand-tagline {
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--eb-text-muted);
+    margin-top: 2px;
+}
+
+.eb-nav-link {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--eb-text-muted) !important;
+    padding: 0.45rem 0.6rem !important;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.eb-nav-link:hover,
+.eb-nav-link.active {
+    color: var(--eb-navy) !important;
+}
+
+.eb-nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: 0.15rem;
+    height: 1.5px;
+    background-color: var(--eb-gold);
+}
+
+/* Hero Section */
+.eb-hero {
+    position: relative;
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    padding: 5.5rem 0;
+    overflow: hidden;
+    background-color: var(--eb-navy-deep);
+}
+
+.eb-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.02);
+}
+
+.eb-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(15, 23, 39, 0.88) 0%,
+        rgba(15, 23, 39, 0.66) 52%,
+        rgba(15, 23, 39, 0.32) 100%
+    );
+}
+
+.eb-hero-content {
+    z-index: 2;
+}
+
+.eb-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--eb-gold-light);
+    text-transform: uppercase;
+}
+
+.eb-eyebrow-line {
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background-color: var(--eb-gold-light);
+}
+
+.eb-hero-title {
+    font-family: var(--eb-font-serif);
+    font-weight: 500;
+    font-size: clamp(2.5rem, 5vw, 3.85rem);
+    line-height: 1.1;
+    color: var(--eb-white);
+    letter-spacing: -0.015em;
+}
+
+.eb-hero-accent {
+    font-style: italic;
+    color: var(--eb-gold-light);
+    font-weight: 400;
+}
+
+.eb-hero-subtitle {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 480px;
+    line-height: 1.7;
+}
+
+.eb-hero-trust {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* Trust Strip */
+.eb-trust-strip {
+    background-color: var(--eb-white);
+    border-bottom: 1px solid var(--eb-border);
+    padding: 1.2rem 0;
+}
+
+.eb-trust-item {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--eb-navy);
+}
+
+/* Cards: Services & Portfolio */
+.eb-card {
+    background-color: var(--eb-white);
+    border: 1px solid var(--eb-border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.eb-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(20, 30, 51, 0.08);
+}
+
+.eb-card-img-wrap {
+    position: relative;
+    height: 225px;
+    overflow: hidden;
+    background-color: var(--eb-cream);
+}
+
+.eb-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.eb-card:hover .eb-card-img,
+.eb-portfolio-card:hover .eb-card-img {
+    transform: scale(1.04);
+}
+
+.eb-card-arrow-badge {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--eb-white);
+    color: var(--eb-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(15, 23, 39, 0.16);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.eb-card-arrow-badge:hover {
+    background-color: var(--eb-gold);
+    color: var(--eb-navy-deep);
+}
+
+.eb-card-body {
+    padding: 1.5rem;
+}
+
+.eb-card-title {
+    font-family: var(--eb-font-serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--eb-navy);
+}
+
+.eb-card-desc {
+    font-size: 0.88rem;
+    color: var(--eb-text-muted);
+    line-height: 1.65;
+}
+
+.eb-card-link {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--eb-navy);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.eb-card-link:hover {
+    color: var(--eb-gold-hover);
+}
+
+.eb-section-footnote {
+    font-size: 0.8rem;
+    color: var(--eb-text-muted);
+}
+
+/* About Section */
+.eb-about-media {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(20, 30, 51, 0.1);
+}
+
+.eb-about-img {
+    width: 100%;
+    height: 430px;
+    object-fit: cover;
+    display: block;
+}
+
+.eb-about-highlight {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--eb-navy-soft);
+    border-left: 2px solid var(--eb-gold);
+    padding-left: 0.9rem;
+}
+
+.eb-about-badge {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--eb-text-muted);
+}
+
+/* Portfolio Section */
+.eb-portfolio-img-wrap {
+    border-radius: 6px;
+    height: 235px;
+}
+
+.eb-portfolio-tag {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    background-color: rgba(15, 23, 39, 0.82);
+    color: var(--eb-white);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.32rem 0.68rem;
+    border-radius: 3px;
+}
+
+.eb-portfolio-title {
+    font-family: var(--eb-font-serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--eb-navy);
+}
+
+.eb-portfolio-meta {
+    font-size: 0.84rem;
+    color: var(--eb-text-muted);
+}
+
+.eb-portfolio-inline-arrow {
+    color: var(--eb-navy);
+    font-size: 0.95rem;
+    text-decoration: none;
+    padding-top: 2px;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.eb-portfolio-card:hover .eb-portfolio-inline-arrow {
+    color: var(--eb-gold-hover);
+    transform: translate(2px, -2px);
+}
+
+/* Features Section */
+.eb-feature-item {
+    border-top: 1px solid var(--eb-border);
+    padding-top: 1.5rem;
+}
+
+.eb-feature-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--eb-white);
+    border: 1px solid var(--eb-border);
+    color: var(--eb-gold-hover);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+}
+
+.eb-feature-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--eb-navy);
+}
+
+.eb-feature-desc {
+    font-size: 0.86rem;
+    color: var(--eb-text-muted);
+    line-height: 1.65;
+}
+
+/* Testimonials */
+.eb-testimonial-card {
+    background-color: var(--eb-white);
+    border: 1px solid var(--eb-border);
+    border-radius: 6px;
+    padding: 2rem;
+    transition: box-shadow 0.25s ease;
+}
+
+.eb-testimonial-card:hover {
+    box-shadow: 0 12px 28px rgba(20, 30, 51, 0.06);
+}
+
+.eb-quote-icon {
+    font-size: 1.5rem;
+    color: var(--eb-gold);
+    line-height: 1;
+}
+
+.eb-testimonial-quote {
+    font-family: var(--eb-font-serif);
+    font-size: 1.12rem;
+    line-height: 1.55;
+    color: var(--eb-navy);
+}
+
+.eb-author-name {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--eb-navy);
+}
+
+.eb-author-role {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--eb-text-muted);
+}
+
+/* Dark Navy CTA Banner */
+.eb-cta-banner {
+    background-color: var(--eb-navy);
+    padding: 4.25rem 0;
+}
+
+.eb-cta-title {
+    font-family: var(--eb-font-serif);
+    font-weight: 500;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    line-height: 1.25;
+    color: var(--eb-white);
+}
+
+/* Footer */
+.eb-footer {
+    background-color: var(--eb-cream);
+    padding-top: 4.5rem;
+    border-top: 1px solid var(--eb-border);
+}
+
+.eb-footer-desc {
+    font-size: 0.85rem;
+    color: var(--eb-text-muted);
+    max-width: 300px;
+}
+
+.eb-social-link {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--eb-border);
+    background-color: var(--eb-white);
+    color: var(--eb-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.eb-social-link:hover {
+    background-color: var(--eb-gold);
+    border-color: var(--eb-gold);
+    color: var(--eb-navy-deep);
+}
+
+.eb-footer-heading {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--eb-navy);
+    margin-bottom: 1rem;
+}
+
+.eb-footer-links li {
+    margin-bottom: 0.55rem;
+}
+
+.eb-footer-links a {
+    font-size: 0.85rem;
+    color: var(--eb-text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.eb-footer-links a:hover {
+    color: var(--eb-navy);
+}
+
+.eb-footer-contact li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--eb-text-muted);
+    margin-bottom: 0.65rem;
+}
+
+.eb-footer-bottom {
+    font-size: 0.78rem;
+    color: var(--eb-text-muted);
+}
+
+.eb-footer-bottom a {
+    color: var(--eb-text-muted);
+    text-decoration: none;
+}
+
+.eb-footer-bottom a:hover {
+    color: var(--eb-navy);
+}
+
+/* Modal */
+.eb-modal-content {
+    border: 1px solid var(--eb-border);
+    border-radius: 8px;
+    padding: 0.75rem;
+}
+
+.eb-modal-title {
+    font-family: var(--eb-font-serif);
+    font-size: 1.5rem;
+    color: var(--eb-navy);
+}
+
+.eb-form-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--eb-navy);
+}
+
+.eb-form-control {
+    border-color: var(--eb-border);
+    font-size: 0.9rem;
+    padding: 0.6rem 0.85rem;
+}
+
+.eb-form-control:focus {
+    border-color: var(--eb-gold);
+    box-shadow: 0 0 0 0.2rem rgba(200, 164, 93, 0.2);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991.98px) {
+    .eb-section {
+        padding: 4rem 0;
+    }
+
+    .eb-hero {
+        min-height: 500px;
+        padding: 4.5rem 0;
+    }
+
+    .eb-about-img {
+        height: 320px;
+    }
+
+    .eb-nav-link.active::after {
+        display: none;
+    }
+}

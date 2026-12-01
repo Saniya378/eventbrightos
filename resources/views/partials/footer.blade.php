@@ -1,0 +1,80 @@
+<footer class="eb-footer" id="footer">
+    <div class="container">
+        <div class="row g-4 g-lg-5 pb-5 border-bottom eb-border-subtle">
+            {{-- Brand Column --}}
+            <div class="col-lg-4 col-md-6">
+                <a class="eb-brand d-inline-flex align-items-center gap-2 text-decoration-none mb-3" href="{{ route('home') }}">
+                    <span class="eb-brand-mark" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" stroke="#C5A059" stroke-width="1.5" stroke-linejoin="round"/>
+                            <circle cx="12" cy="12" r="2.2" fill="#C5A059"/>
+                        </svg>
+                    </span>
+                    <span class="d-flex flex-column lh-1">
+                        <span class="eb-brand-name">Eventbrightos</span>
+                        <span class="eb-brand-tagline">EVENT PLANNING &amp; DESIGN</span>
+                    </span>
+                </a>
+                <p class="eb-footer-desc mt-2 mb-3">
+                    Crafting unforgettable gatherings with intention, artistry, and seamless execution for discerning hosts and organizations.
+                </p>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="#contact" class="eb-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#contact" class="eb-social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    <a href="#contact" class="eb-social-link" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+                </div>
+            </div>
+
+            {{-- Explore Column --}}
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="eb-footer-heading">Explore</h6>
+                <ul class="list-unstyled eb-footer-links mb-0">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Our Work</a></li>
+                </ul>
+            </div>
+
+            {{-- Services & Info Column --}}
+            <div class="col-lg-3 col-md-6 col-6">
+                <h6 class="eb-footer-heading">Experiences</h6>
+                <ul class="list-unstyled eb-footer-links mb-0">
+                    <li><a href="#services">Corporate Conferences</a></li>
+                    <li><a href="#services">Weddings &amp; Galas</a></li>
+                    <li><a href="#services">Private Soir&eacute;es</a></li>
+                    <li><a href="#testimonials">Client Stories</a></li>
+                </ul>
+            </div>
+
+            {{-- Get in Touch Column --}}
+            <div class="col-lg-3 col-md-6">
+                <h6 class="eb-footer-heading">Get in Touch</h6>
+                <ul class="list-unstyled eb-footer-contact mb-0">
+                    <li>
+                        <i class="bi bi-telephone eb-text-gold"></i>
+                        <span>+1 (555) 234-8910</span>
+                    </li>
+                    <li>
+                        <i class="bi bi-envelope eb-text-gold"></i>
+                        <span>hello@eventbrightos.com</span>
+                    </li>
+                    <li>
+                        <i class="bi bi-geo-alt eb-text-gold"></i>
+                        <span>New York &middot; London &middot; Dubai</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        {{-- Bottom Copyright Bar --}}
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-4 pb-4 gap-2 eb-footer-bottom">
+            <p class="mb-0">&copy; {{ date('Y') }} Eventbrightos. All rights reserved.</p>
+            <div class="d-flex gap-3">
+                <a href="#contact">Privacy Policy</a>
+                <span>&middot;</span>
+                <a href="#contact">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+</footer>
