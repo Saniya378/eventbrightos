@@ -24,30 +24,30 @@
             <div class="collapse navbar-collapse" id="ebMainNav">
                 <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
                     <li class="nav-item">
-                        <a class="nav-link eb-nav-link active" href="#home">Home</a>
+                        <a class="nav-link eb-nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link eb-nav-link" href="#about">About</a>
+                        <a class="nav-link eb-nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link eb-nav-link" href="#services">Services</a>
+                        <a class="nav-link eb-nav-link {{ request()->routeIs('services.*') ? 'active' : '' }}" href="{{ route('services.index') }}">Services</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link eb-nav-link" href="#portfolio">Our Work</a>
+                        <a class="nav-link eb-nav-link {{ request()->routeIs('events.*') ? 'active' : '' }}" href="{{ route('events.index') }}">Our Events</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link eb-nav-link" href="#features">Why Us</a>
+                        <a class="nav-link eb-nav-link {{ request()->routeIs('gallery') ? 'active' : '' }}" href="{{ route('gallery') }}">Gallery</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link eb-nav-link" href="#testimonials">Reviews</a>
+                        <a class="nav-link eb-nav-link {{ request()->routeIs('packages') ? 'active' : '' }}" href="{{ route('packages') }}">Packages</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link eb-nav-link" href="#contact">Contact</a>
+                        <a class="nav-link eb-nav-link {{ request()->routeIs('contact*') ? 'active' : '' }}" href="{{ route('contact') }}">Contact</a>
                     </li>
                 </ul>
 
                 <div class="d-flex align-items-center mt-3 mt-lg-0">
-                    <a href="#contact" class="btn eb-btn-gold eb-btn-sm">
+                    <a href="{{ route('contact') }}" class="btn eb-btn-gold eb-btn-sm">
                         Book Consultation <i class="bi bi-arrow-right ms-1"></i>
                     </a>
                 </div>

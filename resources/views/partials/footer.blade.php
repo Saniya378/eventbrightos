@@ -19,9 +19,9 @@
                     Crafting unforgettable gatherings with intention, artistry, and seamless execution for discerning hosts and organizations.
                 </p>
                 <div class="d-flex align-items-center gap-3">
-                    <a href="#contact" class="eb-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                    <a href="#contact" class="eb-social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-                    <a href="#contact" class="eb-social-link" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+                    <a href="{{ route('contact') }}" class="eb-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="{{ route('contact') }}" class="eb-social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    <a href="{{ route('contact') }}" class="eb-social-link" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
                 </div>
             </div>
 
@@ -29,21 +29,21 @@
             <div class="col-lg-2 col-md-6 col-6">
                 <h6 class="eb-footer-heading">Explore</h6>
                 <ul class="list-unstyled eb-footer-links mb-0">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About Us</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#portfolio">Our Work</a></li>
+                    <li><a href="{{ route('home') }}">Home</a></li>
+                    <li><a href="{{ route('about') }}">About Us</a></li>
+                    <li><a href="{{ route('services.index') }}">Services</a></li>
+                    <li><a href="{{ route('events.index') }}">Our Events</a></li>
                 </ul>
             </div>
 
             {{-- Services & Info Column --}}
             <div class="col-lg-3 col-md-6 col-6">
-                <h6 class="eb-footer-heading">Experiences</h6>
+                <h6 class="eb-footer-heading">Discover</h6>
                 <ul class="list-unstyled eb-footer-links mb-0">
-                    <li><a href="#services">Corporate Conferences</a></li>
-                    <li><a href="#services">Weddings &amp; Galas</a></li>
-                    <li><a href="#services">Private Soir&eacute;es</a></li>
-                    <li><a href="#testimonials">Client Stories</a></li>
+                    <li><a href="{{ route('gallery') }}">Event Gallery</a></li>
+                    <li><a href="{{ route('packages') }}">Planning Packages</a></li>
+                    <li><a href="{{ route('services.show', 'weddings-gala-celebrations') }}">Weddings &amp; Galas</a></li>
+                    <li><a href="{{ route('contact') }}">Book Consultation</a></li>
                 </ul>
             </div>
 
@@ -71,9 +71,9 @@
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-4 pb-4 gap-2 eb-footer-bottom">
             <p class="mb-0">&copy; {{ date('Y') }} Eventbrightos. All rights reserved.</p>
             <div class="d-flex gap-3">
-                <a href="#contact">Privacy Policy</a>
+                <a href="{{ route('contact') }}">Privacy Policy</a>
                 <span>&middot;</span>
-                <a href="#contact">Terms of Service</a>
+                <a href="{{ route('contact') }}">Terms of Service</a>
             </div>
         </div>
     </div>

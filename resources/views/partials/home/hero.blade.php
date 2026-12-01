@@ -31,7 +31,7 @@
 
                 <p class="eb-hero-trust mb-0">
                     <i class="bi bi-stars eb-text-gold me-2"></i>
-                    Trusted for 150+ bespoke events &amp; celebrations
+                    Bespoke planning, spatial design &amp; seamless on-site direction
                 </p>
             </div>
         </div>

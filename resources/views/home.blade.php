@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Eventbrightos — Bespoke Event Planning & Design')
+@section('meta_description', 'Eventbrightos crafts tailored weddings, corporate conferences, galas, and private celebrations with thoughtful design and seamless execution.')
 
 @section('content')
     @include('partials.home.hero')

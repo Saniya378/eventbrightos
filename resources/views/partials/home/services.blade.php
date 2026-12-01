@@ -10,7 +10,7 @@
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
-                <a href="#contact" class="eb-text-link">
+                <a href="{{ route('services.index') }}" class="eb-text-link">
                     View all services <i class="bi bi-arrow-right ms-1"></i>
                 </a>
             </div>
@@ -23,14 +23,14 @@
                     <article class="eb-card eb-service-card h-100 d-flex flex-column">
                         <div class="eb-card-img-wrap">
                             <img src="{{ asset($service['image']) }}" alt="{{ $service['title'] }}" class="eb-card-img" loading="lazy">
-                            <a href="#contact" class="eb-card-arrow-badge" aria-label="Explore {{ $service['title'] }}">
+                            <a href="{{ route('services.show', $service['slug']) }}" class="eb-card-arrow-badge" aria-label="Explore {{ $service['title'] }}">
                                 <i class="bi bi-arrow-up-right"></i>
                             </a>
                         </div>
                         <div class="eb-card-body d-flex flex-column flex-grow-1">
                             <h3 class="eb-card-title mb-2">{{ $service['title'] }}</h3>
                             <p class="eb-card-desc mb-4 flex-grow-1">{{ $service['description'] }}</p>
-                            <a href="#contact" class="eb-card-link">
+                            <a href="{{ route('services.show', $service['slug']) }}" class="eb-card-link">
                                 Learn more <i class="bi bi-arrow-right ms-1"></i>
                             </a>
                         </div>

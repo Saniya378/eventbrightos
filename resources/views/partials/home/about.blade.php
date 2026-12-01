@@ -28,7 +28,7 @@
                 </p>
 
                 <div class="mb-4">
-                    <a href="#contact" class="btn eb-btn-outline-dark">
+                    <a href="{{ route('about') }}" class="btn eb-btn-outline-dark">
                         Our story &amp; process <i class="bi bi-arrow-right ms-2"></i>
                     </a>
                 </div>

@@ -10,7 +10,7 @@
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
-                <a href="#contact" class="eb-text-link">
+                <a href="{{ route('events.index') }}" class="eb-text-link">
                     Explore full portfolio <i class="bi bi-arrow-right ms-1"></i>
                 </a>
             </div>
@@ -24,7 +24,7 @@
                         <div class="eb-card-img-wrap eb-portfolio-img-wrap mb-3">
                             <img src="{{ asset($item['image']) }}" alt="{{ $item['title'] }}" class="eb-card-img" loading="lazy">
                             <span class="eb-portfolio-tag">{{ $item['category'] }}</span>
-                            <a href="#contact" class="eb-card-arrow-badge" aria-label="View {{ $item['title'] }}">
+                            <a href="{{ route('events.show', $item['slug']) }}" class="eb-card-arrow-badge" aria-label="View {{ $item['title'] }}">
                                 <i class="bi bi-arrow-up-right"></i>
                             </a>
                         </div>
@@ -33,7 +33,7 @@
                                 <h3 class="eb-portfolio-title mb-1">{{ $item['title'] }}</h3>
                                 <p class="eb-portfolio-meta mb-0">{{ $item['subtitle'] }}</p>
                             </div>
-                            <a href="#contact" class="eb-portfolio-inline-arrow" aria-label="Open {{ $item['title'] }}">
+                            <a href="{{ route('events.show', $item['slug']) }}" class="eb-portfolio-inline-arrow" aria-label="Open {{ $item['title'] }}">
                                 <i class="bi bi-arrow-up-right"></i>
                             </a>
                         </div>

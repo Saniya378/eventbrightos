@@ -28,6 +28,7 @@ html {
     color: var(--eb-text-dark);
     background-color: var(--eb-white);
     line-height: 1.65;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -673,4 +674,256 @@ html {
     .eb-nav-link.active::after {
         display: none;
     }
+}
+
+/* ==========================================================================
+   Interior Pages — Shared Components
+   ========================================================================== */
+
+.eb-page-header {
+    background-color: var(--eb-cream);
+    border-bottom: 1px solid var(--eb-border);
+    padding: 4.25rem 0 3.75rem;
+}
+
+.eb-breadcrumb {
+    font-size: 0.78rem;
+}
+
+.eb-breadcrumb .breadcrumb-item a {
+    color: var(--eb-text-muted);
+    text-decoration: none;
+}
+
+.eb-breadcrumb .breadcrumb-item a:hover {
+    color: var(--eb-navy);
+}
+
+.eb-breadcrumb .breadcrumb-item.active {
+    color: var(--eb-navy);
+    font-weight: 600;
+}
+
+.eb-page-title {
+    font-family: var(--eb-font-serif);
+    font-weight: 500;
+    font-size: clamp(2rem, 3.6vw, 2.9rem);
+    line-height: 1.15;
+    color: var(--eb-navy);
+    letter-spacing: -0.015em;
+    max-width: 780px;
+}
+
+.eb-page-subtitle {
+    font-size: 1rem;
+    color: var(--eb-text-muted);
+    max-width: 620px;
+    line-height: 1.7;
+}
+
+.eb-step-number {
+    font-family: var(--eb-font-serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--eb-gold);
+    line-height: 1;
+}
+
+.eb-check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.92rem;
+    color: var(--eb-text-dark);
+    margin-bottom: 0.75rem;
+}
+
+.eb-check-list li i {
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.eb-sidebar-card {
+    background-color: var(--eb-cream);
+    border: 1px solid var(--eb-border);
+    border-radius: 6px;
+    padding: 2rem;
+}
+
+.eb-pill-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--eb-navy);
+    background-color: var(--eb-white);
+    border: 1px solid var(--eb-border);
+    border-radius: 4px;
+    padding: 0.35rem 0.75rem;
+}
+
+.eb-meta-row {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0.9rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--eb-border);
+}
+
+.eb-meta-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--eb-text-muted);
+    margin-bottom: 0.15rem;
+}
+
+.eb-meta-value {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--eb-navy);
+}
+
+.eb-thumb-wrap {
+    border-radius: 6px;
+    overflow: hidden;
+    height: 140px;
+    border: 1px solid var(--eb-border);
+}
+
+.eb-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Gallery Filters */
+.eb-filter-btn {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--eb-navy);
+    background-color: var(--eb-white);
+    border: 1px solid var(--eb-border);
+    border-radius: 4px;
+    padding: 0.48rem 1.05rem;
+    transition: all 0.2s ease;
+}
+
+.eb-filter-btn:hover {
+    border-color: var(--eb-gold);
+    color: var(--eb-navy);
+}
+
+.eb-filter-btn.active {
+    background-color: var(--eb-navy);
+    border-color: var(--eb-navy);
+    color: var(--eb-white);
+}
+
+/* Packages */
+.eb-package-card {
+    background-color: var(--eb-white);
+    border: 1px solid var(--eb-border);
+    border-radius: 6px;
+    padding: 2.15rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.eb-package-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(20, 30, 51, 0.08);
+}
+
+.eb-package-card.is-featured {
+    background-color: var(--eb-cream);
+    border-color: var(--eb-gold);
+}
+
+.eb-package-price {
+    font-family: var(--eb-font-serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--eb-navy);
+}
+
+.eb-note-banner {
+    background-color: var(--eb-cream);
+    border: 1px solid var(--eb-border);
+    border-radius: 6px;
+    padding: 1.75rem 2rem;
+}
+
+/* Contact Page */
+.eb-contact-form-card {
+    background-color: var(--eb-white);
+    border: 1px solid var(--eb-border);
+    border-radius: 6px;
+    padding: 2.25rem;
+}
+
+.eb-contact-details li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+}
+
+.eb-contact-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--eb-white);
+    border: 1px solid var(--eb-border);
+    color: var(--eb-gold-hover);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* WhatsApp Contact Buttons */
+.eb-btn-whatsapp {
+    background-color: #1F8F4E;
+    border: 1px solid #1F8F4E;
+    color: #FFFFFF;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.72rem 1.35rem;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.eb-btn-whatsapp:hover,
+.eb-btn-whatsapp:focus {
+    background-color: #18753F;
+    border-color: #18753F;
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.eb-whatsapp-float {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 1040;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: #25D366;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(15, 23, 39, 0.22);
+    transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+.eb-whatsapp-float:hover {
+    background-color: #1EB858;
+    color: #FFFFFF;
+    transform: translateY(-3px);
 }
