@@ -21,11 +21,11 @@
                         <img src="{{ asset($event['image']) }}" alt="{{ $event['title'] }}" class="eb-about-img">
                     </div>
 
-                    <p class="eb-eyebrow mb-2">EVENT STORY</p>
+                    <p class="eb-eyebrow mb-2">CONCEPT DIRECTION</p>
                     <h2 class="eb-section-title mb-3">Design &amp; Atmosphere</h2>
                     <p class="eb-body-copy mb-4">{{ $event['summary'] }}</p>
 
-                    <h3 class="eb-card-title mb-3">Key Production Highlights</h3>
+                    <h3 class="eb-card-title mb-3">Concept Highlights</h3>
                     <ul class="list-unstyled eb-check-list mb-5">
                         @foreach ($event['highlights'] as $highlight)
                             <li>

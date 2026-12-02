@@ -3,15 +3,15 @@
         {{-- Section Header --}}
         <div class="row align-items-end mb-5 g-3">
             <div class="col-lg-8">
-                <p class="eb-eyebrow mb-2">FEATURED PORTFOLIO</p>
+                <p class="eb-eyebrow mb-2">EVENT CONCEPTS &amp; INSPIRATION</p>
                 <h2 class="eb-section-title mb-2">A little inspiration. A lot of possibility.</h2>
                 <p class="eb-section-subtitle mb-0">
-                    A glimpse into the spaces, moments, and experiences we&rsquo;ve brought to life.
+                    Illustrative event concepts showcasing the spaces, atmospheres, and styling directions we can craft for your occasion.
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <a href="{{ route('events.index') }}" class="eb-text-link">
-                    Explore full portfolio <i class="bi bi-arrow-right ms-1"></i>
+                    Explore event concepts <i class="bi bi-arrow-right ms-1"></i>
                 </a>
             </div>
         </div>

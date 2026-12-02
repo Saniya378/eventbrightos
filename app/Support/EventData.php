@@ -81,52 +81,53 @@ class EventData
 
     public static function portfolioItems(): array
     {
+        // Illustrative event concepts — replace with documented Eventbrightos projects as they become available.
         return [
             [
                 'slug' => 'a-gathering-with-purpose',
-                'category' => 'Corporate',
+                'category' => 'Corporate Concept',
                 'title' => 'A gathering with purpose',
-                'subtitle' => 'Annual Leadership Summit & Awards Dinner',
+                'subtitle' => 'Leadership Summit & Awards Dinner Concept',
                 'image' => 'images/portfolio-summit.jpg',
                 'format' => 'Multi-Session Summit & Evening Reception',
                 'focus' => 'Spatial Flow, Stage Direction & Executive Hospitality',
-                'summary' => 'Designed to transition smoothly from daytime keynote sessions into an atmospheric evening awards dinner, balancing crisp corporate branding with warm hospitality.',
+                'summary' => 'An illustrative concept designed to transition smoothly from daytime keynote sessions into an atmospheric evening awards dinner, balancing crisp corporate branding with warm hospitality.',
                 'highlights' => [
                     'Cohesive daytime-to-evening room transformation',
                     'Custom stage backdrop and synchronized lighting cues',
-                    'Dedicated VIP lounge and seamless guest check-in',
+                    'Dedicated VIP lounge and organized guest check-in',
                 ],
                 'gallery' => ['images/portfolio-summit.jpg', 'images/service-conference.jpg', 'images/about-ballroom.jpg'],
             ],
             [
                 'slug' => 'an-evening-to-remember',
-                'category' => 'Private Dining',
+                'category' => 'Private Dining Concept',
                 'title' => 'An evening to remember',
-                'subtitle' => 'Candlelit Estate Reception & Floral Design',
+                'subtitle' => 'Candlelit Reception & Floral Design Concept',
                 'image' => 'images/portfolio-dinner.jpg',
                 'format' => 'Intimate Seated Dinner & Garden Cocktail Hour',
                 'focus' => 'Bespoke Florals, Tablescape Styling & Ambient Lighting',
-                'summary' => 'An intimate celebration centered around long banquet tables, layered floral runners, and warm candlelight to encourage unhurried conversation.',
+                'summary' => 'An illustrative celebration concept centered around long banquet tables, layered floral runners, and warm candlelight to encourage unhurried conversation.',
                 'highlights' => [
                     'Seasonal floral arrangements in champagne and ivory tones',
                     'Custom-printed menus and linen place settings',
-                    'Acoustic string accompaniment from cocktail hour through dessert',
+                    'Acoustic musical accompaniment from arrival through dessert',
                 ],
                 'gallery' => ['images/portfolio-dinner.jpg', 'images/hero-event.jpg', 'images/service-soiree.jpg'],
             ],
             [
                 'slug' => 'celebration-in-the-spotlight',
-                'category' => 'Gala & Stage',
+                'category' => 'Gala & Stage Concept',
                 'title' => 'Celebration in the spotlight',
-                'subtitle' => 'Live Concert & Cultural Gala Production',
+                'subtitle' => 'Live Stage & Cultural Gala Concept',
                 'image' => 'images/portfolio-spotlight.jpg',
                 'format' => 'Full-Scale Gala & Live Stage Production',
                 'focus' => 'Show Calling, Lighting Architecture & Guest Experience',
-                'summary' => 'A high-energy cultural gala combining dramatic stage lighting, curated performances, and attentive front-of-house hospitality.',
+                'summary' => 'An illustrative cultural gala concept combining dramatic stage lighting, curated performances, and attentive front-of-house hospitality.',
                 'highlights' => [
                     'Dynamic stage lighting tailored to each performance',
                     'Synchronized backstage artist and production schedule',
-                    'Refined reception lounge for sponsors and honorees',
+                    'Refined reception lounge for sponsors and guests',
                 ],
                 'gallery' => ['images/portfolio-spotlight.jpg', 'images/service-gala.jpg', 'images/about-ballroom.jpg'],
             ],
@@ -172,24 +173,8 @@ class EventData
 
     public static function testimonials(): array
     {
-        // Placeholder client stories — replace with verified client quotes when available.
-        return [
-            [
-                'quote' => 'The thoughtful details made our celebration feel deeply personal and completely effortless from start to finish.',
-                'author' => 'Client Testimonial Placeholder',
-                'event' => 'Estate Wedding',
-            ],
-            [
-                'quote' => 'From early planning to the final encore, every cue ran on time and our guests are still talking about the atmosphere.',
-                'author' => 'Client Testimonial Placeholder',
-                'event' => 'Corporate Summit',
-            ],
-            [
-                'quote' => 'A welcoming atmosphere and an event that truly brought our community together with grace and polish.',
-                'author' => 'Client Testimonial Placeholder',
-                'event' => 'Charity Gala',
-            ],
-        ];
+        // Hidden until genuine client reviews are provided by Eventbrightos.
+        return [];
     }
 
     public static function galleryItems(): array

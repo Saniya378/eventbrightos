@@ -5,9 +5,9 @@
 
 @section('content')
     @include('partials.page-header', [
-        'eyebrow' => 'EVENT GALLERY',
+        'eyebrow' => 'STYLE & INSPIRATION GALLERY',
         'title' => 'Moments, spaces &amp; details.',
-        'subtitle' => 'Browse table styling, stage design, and celebration highlights across corporate, gala, and private events.',
+        'subtitle' => 'Illustrative table styling, stage design, and atmosphere inspiration across corporate, gala, wedding, and private dining formats.',
         'currentLabel' => 'Gallery',
     ])
 

@@ -38,7 +38,7 @@
                         </div>
                         <div class="col-sm-6">
                             <label for="modalClientPhone" class="form-label eb-form-label">Phone Number *</label>
-                            <input type="tel" class="form-control eb-form-control" id="modalClientPhone" name="phone" placeholder="+1 (555) 000-0000" required>
+                            <input type="tel" class="form-control eb-form-control" id="modalClientPhone" name="phone" placeholder="e.g. 0310 9436724" required>
                         </div>
                         <div class="col-12">
                             <label for="modalClientEmail" class="form-label eb-form-label">Email Address *</label>

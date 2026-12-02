@@ -30,6 +30,11 @@ class PublicPagesTest extends TestCase
         foreach ($routes as $uri) {
             $response = $this->get($uri);
             $response->assertStatus(200);
+            $response->assertSee('0310 9436724');
+            $response->assertSee('Gilgit, Gilgit-Baltistan, Pakistan');
+            $response->assertSee('https://www.facebook.com/eventbrightos.pk');
+            $response->assertDontSee('+1 (555) 234-8910');
+            $response->assertDontSee('hello@eventbrightos.com');
         }
     }
 

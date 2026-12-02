@@ -16,12 +16,15 @@
                     </span>
                 </a>
                 <p class="eb-footer-desc mt-2 mb-3">
-                    Crafting unforgettable gatherings with intention, artistry, and seamless execution for discerning hosts and organizations.
+                    Crafting memorable gatherings with intention, thoughtful styling, and organized execution in Gilgit-Baltistan.
                 </p>
                 <div class="d-flex align-items-center gap-3">
-                    <a href="{{ route('contact') }}" class="eb-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                    <a href="{{ route('contact') }}" class="eb-social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-                    <a href="{{ route('contact') }}" class="eb-social-link" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+                    <a href="https://www.facebook.com/eventbrightos.pk" target="_blank" rel="noopener noreferrer" class="eb-social-link" aria-label="Eventbrightos Facebook Page">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="tel:03109436724" class="eb-social-link" aria-label="Call Eventbrightos">
+                        <i class="bi bi-telephone"></i>
+                    </a>
                 </div>
             </div>
 
@@ -36,7 +39,7 @@
                 </ul>
             </div>
 
-            {{-- Services & Info Column --}}
+            {{-- Discover Column --}}
             <div class="col-lg-3 col-md-6 col-6">
                 <h6 class="eb-footer-heading">Discover</h6>
                 <ul class="list-unstyled eb-footer-links mb-0">
@@ -53,15 +56,15 @@
                 <ul class="list-unstyled eb-footer-contact mb-0">
                     <li>
                         <i class="bi bi-telephone eb-text-gold"></i>
-                        <span>+1 (555) 234-8910</span>
-                    </li>
-                    <li>
-                        <i class="bi bi-envelope eb-text-gold"></i>
-                        <span>hello@eventbrightos.com</span>
+                        <a href="tel:03109436724" class="text-decoration-none text-reset">0310 9436724</a>
                     </li>
                     <li>
                         <i class="bi bi-geo-alt eb-text-gold"></i>
-                        <span>New York &middot; London &middot; Dubai</span>
+                        <span>Gilgit, Gilgit-Baltistan, Pakistan</span>
+                    </li>
+                    <li>
+                        <i class="bi bi-facebook eb-text-gold"></i>
+                        <a href="https://www.facebook.com/eventbrightos.pk" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-reset">facebook.com/eventbrightos.pk</a>
                     </li>
                 </ul>
             </div>
@@ -71,9 +74,9 @@
         <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-4 pb-4 gap-2 eb-footer-bottom">
             <p class="mb-0">&copy; {{ date('Y') }} Eventbrightos. All rights reserved.</p>
             <div class="d-flex gap-3">
-                <a href="{{ route('contact') }}">Privacy Policy</a>
+                <a href="{{ route('contact') }}">Contact Us</a>
                 <span>&middot;</span>
-                <a href="{{ route('contact') }}">Terms of Service</a>
+                <a href="https://www.facebook.com/eventbrightos.pk" target="_blank" rel="noopener noreferrer">Facebook</a>
             </div>
         </div>
     </div>

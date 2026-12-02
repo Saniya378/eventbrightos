@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Contact Us — Eventbrightos')
-@section('meta_description', 'Book a consultation with Eventbrightos. Share your event type, preferred date, location, and vision to receive a tailored planning proposal.')
+@section('meta_description', 'Book a consultation with Eventbrightos in Gilgit, Gilgit-Baltistan, Pakistan. Call 0310 9436724 or submit your event inquiry online.')
 
 @section('content')
     @include('partials.page-header', [
@@ -42,12 +42,12 @@
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label for="contactName" class="form-label eb-form-label">Full Name *</label>
-                                    <input type="text" class="form-control eb-form-control @error('name') is-invalid @enderror" id="contactName" name="name" value="{{ old('name') }}" placeholder="e.g. Jordan Taylor" required>
+                                    <input type="text" class="form-control eb-form-control @error('name') is-invalid @enderror" id="contactName" name="name" value="{{ old('name') }}" placeholder="e.g. Ali Khan" required>
                                     @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                 </div>
                                 <div class="col-md-6">
                                     <label for="contactPhone" class="form-label eb-form-label">Phone Number *</label>
-                                    <input type="tel" class="form-control eb-form-control @error('phone') is-invalid @enderror" id="contactPhone" name="phone" value="{{ old('phone') }}" placeholder="+1 (555) 000-0000" required>
+                                    <input type="tel" class="form-control eb-form-control @error('phone') is-invalid @enderror" id="contactPhone" name="phone" value="{{ old('phone') }}" placeholder="e.g. 0310 9436724" required>
                                     @error('phone')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                 </div>
                                 <div class="col-md-6">
@@ -74,19 +74,13 @@
                                     @error('event_date')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="contactLocation" class="form-label eb-form-label">Event Location / City</label>
-                                    <input type="text" class="form-control eb-form-control @error('event_location') is-invalid @enderror" id="contactLocation" name="event_location" value="{{ old('event_location') }}" placeholder="e.g. New York or Venue Name">
+                                    <label for="contactLocation" class="form-label eb-form-label">Event Location / Venue</label>
+                                    <input type="text" class="form-control eb-form-control @error('event_location') is-invalid @enderror" id="contactLocation" name="event_location" value="{{ old('event_location') }}" placeholder="e.g. Gilgit or Venue Name">
                                     @error('event_location')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                 </div>
                                 <div class="col-12">
-                                    <label for="contactBudget" class="form-label eb-form-label">Estimated Budget Range</label>
-                                    <select class="form-select eb-form-control @error('estimated_budget') is-invalid @enderror" id="contactBudget" name="estimated_budget">
-                                        <option value="" {{ old('estimated_budget') ? '' : 'selected' }}>Prefer to discuss during consultation</option>
-                                        <option value="Under $10,000" {{ old('estimated_budget') === 'Under $10,000' ? 'selected' : '' }}>Under $10,000</option>
-                                        <option value="$10,000 - $25,000" {{ old('estimated_budget') === '$10,000 - $25,000' ? 'selected' : '' }}>$10,000 &ndash; $25,000</option>
-                                        <option value="$25,000 - $50,000" {{ old('estimated_budget') === '$25,000 - $50,000' ? 'selected' : '' }}>$25,000 &ndash; $50,000</option>
-                                        <option value="$50,000+" {{ old('estimated_budget') === '$50,000+' ? 'selected' : '' }}>$50,000+</option>
-                                    </select>
+                                    <label for="contactBudget" class="form-label eb-form-label">Estimated Budget (Optional)</label>
+                                    <input type="text" class="form-control eb-form-control @error('estimated_budget') is-invalid @enderror" id="contactBudget" name="estimated_budget" value="{{ old('estimated_budget') }}" placeholder="Share your approximate budget or leave blank to discuss">
                                     @error('estimated_budget')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                 </div>
                                 <div class="col-12">
@@ -110,45 +104,49 @@
                         <p class="eb-eyebrow mb-2">DIRECT CONTACT</p>
                         <h3 class="eb-card-title fs-4 mb-3">We&rsquo;d love to hear from you.</h3>
                         <p class="eb-body-copy mb-4">
-                            Reach out directly by phone, email, or WhatsApp, or use the inquiry form to share early details about your celebration or corporate gathering.
+                            Reach out by phone or via our official Facebook page, or use the inquiry form to share early details about your upcoming gathering.
                         </p>
 
                         <ul class="list-unstyled eb-contact-details mb-4">
                             <li>
                                 <span class="eb-contact-icon"><i class="bi bi-telephone"></i></span>
                                 <div>
-                                    <span class="eb-meta-label">Phone (Placeholder)</span>
-                                    <span class="eb-meta-value">+1 (555) 234-8910</span>
-                                </div>
-                            </li>
-                            <li>
-                                <span class="eb-contact-icon"><i class="bi bi-envelope"></i></span>
-                                <div>
-                                    <span class="eb-meta-label">Email (Placeholder)</span>
-                                    <span class="eb-meta-value">hello@eventbrightos.com</span>
+                                    <span class="eb-meta-label">Phone</span>
+                                    <a href="tel:03109436724" class="eb-meta-value text-decoration-none">0310 9436724</a>
                                 </div>
                             </li>
                             <li>
                                 <span class="eb-contact-icon"><i class="bi bi-geo-alt"></i></span>
                                 <div>
-                                    <span class="eb-meta-label">Service Regions</span>
-                                    <span class="eb-meta-value">New York &middot; London &middot; Dubai</span>
+                                    <span class="eb-meta-label">Location</span>
+                                    <span class="eb-meta-value">Gilgit, Gilgit-Baltistan, Pakistan</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="eb-contact-icon"><i class="bi bi-facebook"></i></span>
+                                <div>
+                                    <span class="eb-meta-label">Facebook</span>
+                                    <a href="https://www.facebook.com/eventbrightos.pk" target="_blank" rel="noopener noreferrer" class="eb-meta-value text-decoration-none">
+                                        facebook.com/eventbrightos.pk
+                                    </a>
                                 </div>
                             </li>
                         </ul>
 
-                        <a href="https://wa.me/15552348910?text=Hello%20Eventbrightos%2C%20I%20would%20like%20to%20inquire%20about%20planning%20an%20event."
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="btn eb-btn-whatsapp w-100 mb-4">
-                            <i class="bi bi-whatsapp me-2"></i> Chat on WhatsApp
-                        </a>
+                        <div class="d-grid gap-2 mb-4">
+                            <a href="tel:03109436724" class="btn eb-btn-gold">
+                                <i class="bi bi-telephone me-2"></i> Call 0310 9436724
+                            </a>
+                            <a href="https://www.facebook.com/eventbrightos.pk" target="_blank" rel="noopener noreferrer" class="btn eb-btn-outline-dark">
+                                <i class="bi bi-facebook me-2"></i> Visit Facebook Page
+                            </a>
+                        </div>
 
                         <hr class="eb-border-subtle my-4">
 
                         <p class="eb-eyebrow mb-2">WHAT HAPPENS NEXT</p>
                         <p class="eb-card-desc mb-0">
-                            Once we receive your note, we&rsquo;ll schedule an introductory call to discuss your vision, timeline, and recommended planning package.
+                            Once we receive your note, we&rsquo;ll schedule an introductory call to discuss your vision, timeline, and recommended planning scope.
                         </p>
                     </div>
                 </div>

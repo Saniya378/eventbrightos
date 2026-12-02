@@ -10,6 +10,8 @@
     @include('partials.home.about')
     @include('partials.home.portfolio', ['portfolioItems' => $portfolioItems])
     @include('partials.home.features', ['features' => $features])
-    @include('partials.home.testimonials', ['testimonials' => $testimonials])
+    @if (!empty($testimonials))
+        @include('partials.home.testimonials', ['testimonials' => $testimonials])
+    @endif
     @include('partials.home.cta-banner')
 @endsection

@@ -1,13 +1,13 @@
 @extends('layouts.app')
 
-@section('title', 'Our Events — Eventbrightos')
-@section('meta_description', 'Browse the Eventbrightos portfolio of corporate summits, candlelit estate dinners, and live cultural gala productions.')
+@section('title', 'Event Concepts — Eventbrightos')
+@section('meta_description', 'Explore illustrative event concepts by Eventbrightos across corporate summits, candlelit private dining, and gala stage productions.')
 
 @section('content')
     @include('partials.page-header', [
-        'eyebrow' => 'FEATURED PORTFOLIO',
+        'eyebrow' => 'EVENT CONCEPTS & INSPIRATION',
         'title' => 'A little inspiration. A lot of possibility.',
-        'subtitle' => 'A curated look at the spaces, gatherings, and live experiences we have designed and produced.',
+        'subtitle' => 'Illustrative event concepts showcasing the atmospheres, styling directions, and formats we can tailor for your celebration or gathering.',
         'currentLabel' => 'Our Events',
     ])
 

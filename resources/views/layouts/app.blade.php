@@ -29,16 +29,6 @@
 
     @include('partials.footer')
 
-    {{-- Floating WhatsApp Quick-Contact Button --}}
-    <a href="https://wa.me/15552348910?text=Hello%20Eventbrightos%2C%20I%20would%20like%20to%20inquire%20about%20planning%20an%20event."
-       class="eb-whatsapp-float"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Chat with Eventbrightos on WhatsApp"
-       title="Chat on WhatsApp">
-        <i class="bi bi-whatsapp" aria-hidden="true"></i>
-    </a>
-
     <!-- Bootstrap 5.3 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 
