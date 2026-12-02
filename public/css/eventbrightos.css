@@ -202,6 +202,52 @@ html {
     background-color: var(--eb-gold);
 }
 
+.eb-nav-link {
+    white-space: nowrap;
+}
+
+.eb-dropdown-menu {
+    background-color: var(--eb-white);
+    border: 1px solid var(--eb-border);
+    border-radius: 6px;
+    padding: 0.4rem;
+    box-shadow: 0 12px 28px rgba(20, 30, 51, 0.1);
+    min-width: 190px;
+}
+
+.eb-dropdown-item {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--eb-navy);
+    border-radius: 4px;
+    padding: 0.5rem 0.75rem;
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.eb-dropdown-item:hover,
+.eb-dropdown-item:focus,
+.eb-dropdown-item.active {
+    background-color: var(--eb-cream);
+    color: var(--eb-navy);
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .eb-nav-link {
+        font-size: 0.8rem;
+        padding: 0.45rem 0.45rem !important;
+    }
+
+    .eb-nav-link.active::after {
+        left: 0.45rem;
+        right: 0.45rem;
+    }
+
+    .eb-btn-sm {
+        padding: 0.5rem 0.95rem;
+        font-size: 0.78rem;
+    }
+}
+
 /* Hero Section */
 .eb-hero {
     position: relative;
@@ -926,4 +972,72 @@ html {
     background-color: #1EB858;
     color: #FFFFFF;
     transform: translateY(-3px);
+}
+
+/* YouTube Shorts Video Gallery */
+.eb-video-frame-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    max-height: 460px;
+    background-color: var(--eb-navy-deep);
+    overflow: hidden;
+}
+
+@media (max-width: 575.98px) {
+    .eb-video-card,
+    .eb-gallery-card {
+        max-width: 340px;
+        margin-inline: auto;
+    }
+}
+
+/* Vertical 9:16 Gallery Cards (Crops blurred 4:3 YouTube Shorts pillarbox bars cleanly) */
+.eb-gallery-img-wrap {
+    height: auto;
+    aspect-ratio: 9 / 16;
+    max-height: 440px;
+    border-radius: 6px;
+}
+
+.eb-gallery-img {
+    object-fit: cover;
+    object-position: center;
+}
+
+.eb-video-iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.eb-video-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.5rem;
+    background: linear-gradient(160deg, var(--eb-navy) 0%, var(--eb-navy-deep) 100%);
+    color: var(--eb-white);
+    overflow: hidden;
+}
+
+.eb-video-fallback-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.42;
+}
+
+.eb-video-fallback-content {
+    position: relative;
+    z-index: 2;
 }

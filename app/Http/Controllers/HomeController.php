@@ -18,6 +18,7 @@ class HomeController extends Controller
             'portfolioItems' => EventData::portfolioItems(),
             'features' => EventData::features(),
             'testimonials' => EventData::testimonials(),
+            'featuredVideos' => array_slice(EventData::videos(), 0, 3),
         ]);
     }
 }

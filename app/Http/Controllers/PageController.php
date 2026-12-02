@@ -6,6 +6,7 @@ use App\Models\Inquiry;
 use App\Support\EventData;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
 class PageController extends Controller
@@ -65,6 +66,13 @@ class PageController extends Controller
         ]);
     }
 
+    public function videos(): View
+    {
+        return view('pages.videos', [
+            'videos' => EventData::videos(),
+        ]);
+    }
+
     public function packages(): View
     {
         return view('pages.packages', [
@@ -92,7 +100,13 @@ class PageController extends Controller
             'message' => ['required', 'string', 'max:2000'],
         ]);
 
-        Inquiry::create($validated);
+        $inquiry = Inquiry::create($validated);
+
+        Log::info('New Eventbrightos public inquiry submitted', [
+            'inquiry_id' => $inquiry->id,
+            'event_type' => $inquiry->event_type,
+            'event_location' => $inquiry->event_location,
+        ]);
 
         return redirect()
             ->route('contact')

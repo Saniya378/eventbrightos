@@ -15,6 +15,7 @@ Route::get('/events', [PageController::class, 'events'])->name('events.index');
 Route::get('/events/{slug}', [PageController::class, 'eventShow'])->name('events.show');
 
 Route::get('/gallery', [PageController::class, 'gallery'])->name('gallery');
+Route::get('/videos', [PageController::class, 'videos'])->name('videos');
 Route::get('/packages', [PageController::class, 'packages'])->name('packages');
 
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');

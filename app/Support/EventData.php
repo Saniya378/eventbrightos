@@ -177,17 +177,84 @@ class EventData
         return [];
     }
 
+    public static function videos(): array
+    {
+        // Only playable YouTube Shorts (copyright/embed-restricted videos removed).
+        return [
+            [
+                'id' => 'DPxQGUQkTsk',
+                'title' => 'Event Highlight 1',
+                'source_caption' => 'Event Stage & Decoration',
+                'category' => 'Stage & Decoration',
+                'thumbnail' => 'images/eventbrightos/event-branding-decoration-dp.jpg',
+                'embed_url' => 'https://www.youtube.com/embed/DPxQGUQkTsk',
+                'watch_url' => 'https://www.youtube.com/shorts/DPxQGUQkTsk',
+            ],
+            [
+                'id' => '0ICJb6TWnWA',
+                'title' => 'Event Highlight 2',
+                'source_caption' => 'Official Eventbrightos Short',
+                'category' => 'Event Highlights',
+                'thumbnail' => 'images/eventbrightos/event-management-highlight-0i.jpg',
+                'embed_url' => 'https://www.youtube.com/embed/0ICJb6TWnWA',
+                'watch_url' => 'https://www.youtube.com/shorts/0ICJb6TWnWA',
+            ],
+            [
+                'id' => 'jLUvq3biuwM',
+                'title' => 'Event Highlight 3',
+                'source_caption' => 'Wedding Stage Decoration',
+                'category' => 'Weddings',
+                'thumbnail' => 'images/eventbrightos/event-highlight-jl.jpg',
+                'embed_url' => 'https://www.youtube.com/embed/jLUvq3biuwM',
+                'watch_url' => 'https://www.youtube.com/shorts/jLUvq3biuwM',
+            ],
+            [
+                'id' => 'ESspMxpjo1k',
+                'title' => 'Event Highlight 4',
+                'source_caption' => 'Event Stage & Decoration',
+                'category' => 'Stage & Decoration',
+                'thumbnail' => 'images/eventbrightos/event-highlight-es.jpg',
+                'embed_url' => 'https://www.youtube.com/embed/ESspMxpjo1k',
+                'watch_url' => 'https://www.youtube.com/shorts/ESspMxpjo1k',
+            ],
+        ];
+    }
+
     public static function galleryItems(): array
     {
+        // Authentic media from official Eventbrightos channels.
+        // Note: Brand emblem (eventbrightos-official-brand.jpg) is kept as a branding asset only.
+        // Note: DPxQGUQkTsk, EfVTnXrBpmM, and jLUvq3biuwM are temporarily hidden from the Photo Gallery
+        // pending owner confirmation for publishing photos featuring identifiable children.
         return [
-            ['image' => 'images/hero-event.jpg', 'category' => 'weddings', 'label' => 'Floral Reception Tablescape', 'tag' => 'Weddings'],
-            ['image' => 'images/about-ballroom.jpg', 'category' => 'galas', 'label' => 'Grand Ballroom Banquet Setup', 'tag' => 'Galas'],
-            ['image' => 'images/service-conference.jpg', 'category' => 'corporate', 'label' => 'Executive Conference Hall', 'tag' => 'Corporate'],
-            ['image' => 'images/portfolio-dinner.jpg', 'category' => 'private', 'label' => 'Candlelit Private Dining', 'tag' => 'Private Dining'],
-            ['image' => 'images/service-gala.jpg', 'category' => 'weddings', 'label' => 'Estate Reception & Florals', 'tag' => 'Weddings'],
-            ['image' => 'images/portfolio-summit.jpg', 'category' => 'corporate', 'label' => 'Leadership Summit Stage', 'tag' => 'Corporate'],
-            ['image' => 'images/portfolio-spotlight.jpg', 'category' => 'galas', 'label' => 'Live Gala Stage Production', 'tag' => 'Galas'],
-            ['image' => 'images/service-soiree.jpg', 'category' => 'private', 'label' => 'Evening Soirée Table Styling', 'tag' => 'Private Dining'],
+            [
+                'image' => 'images/eventbrightos/event-highlight-sept-2026-vi.jpg',
+                'category' => 'decoration',
+                'label' => 'Floral Stage & Seating Decoration',
+                'tag' => 'Stage & Decoration',
+                'source_url' => 'https://www.youtube.com/shorts/vI6uJRD1b6A',
+            ],
+            [
+                'image' => 'images/eventbrightos/event-highlight-es.jpg',
+                'category' => 'decoration',
+                'label' => 'Event Stage & Decoration',
+                'tag' => 'Stage & Decoration',
+                'source_url' => 'https://www.youtube.com/shorts/ESspMxpjo1k',
+            ],
+            [
+                'image' => 'images/eventbrightos/event-management-highlight-0i.jpg',
+                'category' => 'highlights',
+                'label' => 'Outdoor Floral Arch Setup',
+                'tag' => 'Event Highlights',
+                'source_url' => 'https://www.youtube.com/shorts/0ICJb6TWnWA',
+            ],
+            [
+                'image' => 'images/eventbrightos/wedding-highlight-te.jpg',
+                'category' => 'weddings',
+                'label' => 'Official Eventbrightos Short',
+                'tag' => 'Weddings',
+                'source_url' => 'https://www.youtube.com/shorts/TeRTkb-Quy8',
+            ],
         ];
     }
 

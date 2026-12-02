@@ -112,32 +112,49 @@
                                 <span class="eb-contact-icon"><i class="bi bi-telephone"></i></span>
                                 <div>
                                     <span class="eb-meta-label">Phone</span>
-                                    <a href="tel:03109436724" class="eb-meta-value text-decoration-none">0310 9436724</a>
+                                    <a href="{{ config('eventbrightos.phone_href') }}" class="eb-meta-value text-decoration-none">{{ config('eventbrightos.phone') }}</a>
                                 </div>
                             </li>
+                            @if (config('eventbrightos.email'))
+                                <li>
+                                    <span class="eb-contact-icon"><i class="bi bi-envelope"></i></span>
+                                    <div>
+                                        <span class="eb-meta-label">Email</span>
+                                        <a href="mailto:{{ config('eventbrightos.email') }}" class="eb-meta-value text-decoration-none">{{ config('eventbrightos.email') }}</a>
+                                    </div>
+                                </li>
+                            @endif
                             <li>
                                 <span class="eb-contact-icon"><i class="bi bi-geo-alt"></i></span>
                                 <div>
                                     <span class="eb-meta-label">Location</span>
-                                    <span class="eb-meta-value">Gilgit, Gilgit-Baltistan, Pakistan</span>
+                                    <span class="eb-meta-value">{{ config('eventbrightos.location') }}</span>
                                 </div>
                             </li>
                             <li>
                                 <span class="eb-contact-icon"><i class="bi bi-facebook"></i></span>
                                 <div>
                                     <span class="eb-meta-label">Facebook</span>
-                                    <a href="https://www.facebook.com/eventbrightos.pk" target="_blank" rel="noopener noreferrer" class="eb-meta-value text-decoration-none">
-                                        facebook.com/eventbrightos.pk
+                                    <a href="{{ config('eventbrightos.facebook_url') }}" target="_blank" rel="noopener noreferrer" class="eb-meta-value text-decoration-none">
+                                        {{ config('eventbrightos.facebook_label') }}
                                     </a>
                                 </div>
                             </li>
                         </ul>
 
                         <div class="d-grid gap-2 mb-4">
-                            <a href="tel:03109436724" class="btn eb-btn-gold">
-                                <i class="bi bi-telephone me-2"></i> Call 0310 9436724
+                            <a href="{{ config('eventbrightos.phone_href') }}" class="btn eb-btn-gold">
+                                <i class="bi bi-telephone me-2"></i> Call {{ config('eventbrightos.phone') }}
                             </a>
-                            <a href="https://www.facebook.com/eventbrightos.pk" target="_blank" rel="noopener noreferrer" class="btn eb-btn-outline-dark">
+                            @if (config('eventbrightos.whatsapp_enabled') && config('eventbrightos.whatsapp_number'))
+                                <a href="https://wa.me/{{ config('eventbrightos.whatsapp_number') }}?text=Hello%20Eventbrightos%2C%20I%20would%20like%20to%20inquire%20about%20planning%20an%20event."
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="btn eb-btn-whatsapp">
+                                    <i class="bi bi-whatsapp me-2"></i> Chat on WhatsApp
+                                </a>
+                            @endif
+                            <a href="{{ config('eventbrightos.facebook_url') }}" target="_blank" rel="noopener noreferrer" class="btn eb-btn-outline-dark">
                                 <i class="bi bi-facebook me-2"></i> Visit Facebook Page
                             </a>
                         </div>

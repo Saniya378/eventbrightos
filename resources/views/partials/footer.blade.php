@@ -19,12 +19,17 @@
                     Crafting memorable gatherings with intention, thoughtful styling, and organized execution in Gilgit-Baltistan.
                 </p>
                 <div class="d-flex align-items-center gap-3">
-                    <a href="https://www.facebook.com/eventbrightos.pk" target="_blank" rel="noopener noreferrer" class="eb-social-link" aria-label="Eventbrightos Facebook Page">
+                    <a href="{{ config('eventbrightos.facebook_url') }}" target="_blank" rel="noopener noreferrer" class="eb-social-link" aria-label="Eventbrightos Facebook Page">
                         <i class="bi bi-facebook"></i>
                     </a>
-                    <a href="tel:03109436724" class="eb-social-link" aria-label="Call Eventbrightos">
+                    <a href="{{ config('eventbrightos.phone_href') }}" class="eb-social-link" aria-label="Call Eventbrightos">
                         <i class="bi bi-telephone"></i>
                     </a>
+                    @if (config('eventbrightos.whatsapp_enabled') && config('eventbrightos.whatsapp_number'))
+                        <a href="https://wa.me/{{ config('eventbrightos.whatsapp_number') }}" target="_blank" rel="noopener noreferrer" class="eb-social-link" aria-label="Eventbrightos WhatsApp">
+                            <i class="bi bi-whatsapp"></i>
+                        </a>
+                    @endif
                 </div>
             </div>
 
@@ -44,8 +49,8 @@
                 <h6 class="eb-footer-heading">Discover</h6>
                 <ul class="list-unstyled eb-footer-links mb-0">
                     <li><a href="{{ route('gallery') }}">Event Gallery</a></li>
+                    <li><a href="{{ route('videos') }}">Video Gallery</a></li>
                     <li><a href="{{ route('packages') }}">Planning Packages</a></li>
-                    <li><a href="{{ route('services.show', 'weddings-gala-celebrations') }}">Weddings &amp; Galas</a></li>
                     <li><a href="{{ route('contact') }}">Book Consultation</a></li>
                 </ul>
             </div>
@@ -56,15 +61,21 @@
                 <ul class="list-unstyled eb-footer-contact mb-0">
                     <li>
                         <i class="bi bi-telephone eb-text-gold"></i>
-                        <a href="tel:03109436724" class="text-decoration-none text-reset">0310 9436724</a>
+                        <a href="{{ config('eventbrightos.phone_href') }}" class="text-decoration-none text-reset">{{ config('eventbrightos.phone') }}</a>
                     </li>
+                    @if (config('eventbrightos.email'))
+                        <li>
+                            <i class="bi bi-envelope eb-text-gold"></i>
+                            <a href="mailto:{{ config('eventbrightos.email') }}" class="text-decoration-none text-reset">{{ config('eventbrightos.email') }}</a>
+                        </li>
+                    @endif
                     <li>
                         <i class="bi bi-geo-alt eb-text-gold"></i>
-                        <span>Gilgit, Gilgit-Baltistan, Pakistan</span>
+                        <span>{{ config('eventbrightos.location') }}</span>
                     </li>
                     <li>
                         <i class="bi bi-facebook eb-text-gold"></i>
-                        <a href="https://www.facebook.com/eventbrightos.pk" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-reset">facebook.com/eventbrightos.pk</a>
+                        <a href="{{ config('eventbrightos.facebook_url') }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-reset">{{ config('eventbrightos.facebook_label') }}</a>
                     </li>
                 </ul>
             </div>

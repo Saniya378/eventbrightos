@@ -13,5 +13,6 @@
     @if (!empty($testimonials))
         @include('partials.home.testimonials', ['testimonials' => $testimonials])
     @endif
+    @include('partials.home.video-gallery', ['featuredVideos' => $featuredVideos])
     @include('partials.home.cta-banner')
 @endsection

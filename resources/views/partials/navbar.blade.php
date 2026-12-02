@@ -22,7 +22,7 @@
 
             {{-- Center Navigation Links & Right CTA --}}
             <div class="collapse navbar-collapse" id="ebMainNav">
-                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2 gap-xl-3 align-items-lg-center">
                     <li class="nav-item">
                         <a class="nav-link eb-nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a>
                     </li>
@@ -35,8 +35,27 @@
                     <li class="nav-item">
                         <a class="nav-link eb-nav-link {{ request()->routeIs('events.*') ? 'active' : '' }}" href="{{ route('events.index') }}">Our Events</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link eb-nav-link {{ request()->routeIs('gallery') ? 'active' : '' }}" href="{{ route('gallery') }}">Gallery</a>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link eb-nav-link dropdown-toggle {{ request()->routeIs('gallery', 'videos') ? 'active' : '' }}"
+                           href="#"
+                           id="ebGalleryDropdown"
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false">
+                            Gallery
+                        </a>
+                        <ul class="dropdown-menu eb-dropdown-menu" aria-labelledby="ebGalleryDropdown">
+                            <li>
+                                <a class="dropdown-item eb-dropdown-item {{ request()->routeIs('gallery') ? 'active' : '' }}" href="{{ route('gallery') }}">
+                                    <i class="bi bi-images me-2 eb-text-gold"></i>Photo Gallery
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item eb-dropdown-item {{ request()->routeIs('videos') ? 'active' : '' }}" href="{{ route('videos') }}">
+                                    <i class="bi bi-play-btn me-2 eb-text-gold"></i>Video Gallery
+                                </a>
+                            </li>
+                        </ul>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link eb-nav-link {{ request()->routeIs('packages') ? 'active' : '' }}" href="{{ route('packages') }}">Packages</a>
@@ -46,8 +65,8 @@
                     </li>
                 </ul>
 
-                <div class="d-flex align-items-center mt-3 mt-lg-0">
-                    <a href="{{ route('contact') }}" class="btn eb-btn-gold eb-btn-sm">
+                <div class="d-flex align-items-center mt-3 mt-lg-0 flex-shrink-0">
+                    <a href="{{ route('contact') }}" class="btn eb-btn-gold eb-btn-sm text-nowrap">
                         Book Consultation <i class="bi bi-arrow-right ms-1"></i>
                     </a>
                 </div>
