@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class PublicPagesTest extends TestCase
@@ -24,6 +26,7 @@ class PublicPagesTest extends TestCase
             '/events/celebration-in-the-spotlight',
             '/gallery',
             '/videos',
+            '/testimonials',
             '/packages',
             '/contact',
         ];
@@ -34,9 +37,14 @@ class PublicPagesTest extends TestCase
             $response->assertSee('0310 9436724');
             $response->assertSee('Gilgit, Gilgit-Baltistan, Pakistan');
             $response->assertSee('https://www.facebook.com/eventbrightos.pk');
+            $response->assertSee('https://www.youtube.com/@eventbrightos');
+            $response->assertSee('https://wa.me/923109436724');
+            $response->assertSee('application/ld+json');
             $response->assertDontSee('+1 (555) 234-8910');
             $response->assertDontSee('hello@eventbrightos.com');
         }
+
+        $this->get('/sitemap.xml')->assertStatus(200)->assertHeader('Content-Type', 'application/xml');
     }
 
     public function test_invalid_service_or_event_slug_returns_404(): void
@@ -47,18 +55,24 @@ class PublicPagesTest extends TestCase
 
     public function test_contact_form_validates_and_stores_inquiry_in_database(): void
     {
+        Storage::fake('public');
+
         $this->post('/contact', [])
-            ->assertSessionHasErrors(['name', 'phone', 'email', 'event_type', 'message']);
+            ->assertSessionHasErrors(['name', 'phone', 'event_type', 'event_location', 'message']);
 
         $payload = [
             'name' => 'Jordan Taylor',
-            'phone' => '+1 555 019 2834',
-            'email' => 'jordan@example.com',
-            'event_type' => 'Weddings & Gala Celebrations',
+            'phone' => '0310 9436724',
+            'preferred_contact_method' => 'WhatsApp',
+            'event_type' => 'Wedding',
             'event_date' => 'October 18, 2026',
-            'event_location' => 'New York',
-            'estimated_budget' => '$25,000 - $50,000',
-            'message' => 'Looking for full-service planning for 120 guests.',
+            'event_time' => 'Evening 7:00 PM',
+            'event_location' => 'Gilgit',
+            'expected_guests' => 200,
+            'services_required' => ['Stage & Venue Setup', 'Floral & Decoration'],
+            'estimated_budget' => 'PKR 300,000',
+            'message' => 'Looking for full-service planning.',
+            'reference_photo' => UploadedFile::fake()->image('ref.jpg', 800, 600),
         ];
 
         $response = $this->post('/contact', $payload);
@@ -68,12 +82,14 @@ class PublicPagesTest extends TestCase
 
         $this->assertDatabaseHas('inquiries', [
             'name' => 'Jordan Taylor',
-            'phone' => '+1 555 019 2834',
-            'email' => 'jordan@example.com',
-            'event_type' => 'Weddings & Gala Celebrations',
-            'event_location' => 'New York',
-            'estimated_budget' => '$25,000 - $50,000',
-            'status' => 'new',
+            'phone' => '0310 9436724',
+            'email' => null,
+            'preferred_contact_method' => 'WhatsApp',
+            'event_type' => 'Wedding',
+            'event_time' => 'Evening 7:00 PM',
+            'event_location' => 'Gilgit',
+            'expected_guests' => 200,
+            'status' => 'pending',
         ]);
     }
 

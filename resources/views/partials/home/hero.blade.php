@@ -1,5 +1,11 @@
+@php
+    $heroImage = \App\Models\SiteSetting::getValue('hero_image', 'images/hero-event.jpg');
+    $heroEyebrow = \App\Models\SiteSetting::getValue('hero_eyebrow', 'BESPOKE EVENT PLANNING & DESIGN');
+    $heroSubtitle = \App\Models\SiteSetting::getValue('hero_subtitle', 'We craft tailored weddings, corporate gatherings, and milestone celebrations with precision, warmth, and timeless aesthetic detail.');
+    $heroTrust = \App\Models\SiteSetting::getValue('hero_trust', 'Bespoke planning, spatial design & seamless on-site direction');
+@endphp
 <section class="eb-hero" id="home">
-    <div class="eb-hero-bg" style="background-image: url('{{ asset('images/hero-event.jpg') }}');"></div>
+    <div class="eb-hero-bg" style="background-image: url('{{ asset($heroImage) }}');"></div>
     <div class="eb-hero-overlay"></div>
 
     <div class="container position-relative eb-hero-content">
@@ -7,7 +13,7 @@
             <div class="col-lg-7 col-xl-6">
                 <p class="eb-hero-eyebrow mb-3">
                     <span class="eb-eyebrow-line"></span>
-                    BESPOKE EVENT PLANNING &amp; DESIGN
+                    {{ $heroEyebrow }}
                 </p>
 
                 <h1 class="eb-hero-title mb-4">
@@ -17,7 +23,7 @@
                 </h1>
 
                 <p class="eb-hero-subtitle mb-4">
-                    We craft tailored weddings, corporate gatherings, and milestone celebrations with precision, warmth, and timeless aesthetic detail.
+                    {{ $heroSubtitle }}
                 </p>
 
                 <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
@@ -31,7 +37,7 @@
 
                 <p class="eb-hero-trust mb-0">
                     <i class="bi bi-stars eb-text-gold me-2"></i>
-                    Bespoke planning, spatial design &amp; seamless on-site direction
+                    {{ $heroTrust }}
                 </p>
             </div>
         </div>

@@ -6,20 +6,25 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('events', function (Blueprint $table) {
             $table->id();
+            $table->string('slug', 160)->unique();
+            $table->string('category', 80);
+            $table->string('title', 160);
+            $table->string('subtitle', 220)->nullable();
+            $table->string('image', 255);
+            $table->string('format', 160)->nullable();
+            $table->string('focus', 200)->nullable();
+            $table->text('summary');
+            $table->json('highlights')->nullable();
+            $table->boolean('is_published')->default(true);
+            $table->unsignedInteger('sort_order')->default(0);
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('events');

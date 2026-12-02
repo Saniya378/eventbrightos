@@ -14,11 +14,11 @@
     <section class="eb-section eb-bg-white">
         <div class="container">
             <div class="row g-5">
-                {{-- Contact Form --}}
+                {{-- Booking & Quotation Form --}}
                 <div class="col-lg-7">
                     <div class="eb-contact-form-card">
-                        <p class="eb-eyebrow mb-2">INQUIRY FORM</p>
-                        <h2 class="eb-section-title fs-3 mb-4">Book a Consultation</h2>
+                        <p class="eb-eyebrow mb-2">BOOKING &amp; QUOTATION FORM</p>
+                        <h2 class="eb-section-title fs-3 mb-4">Request a Consultation or Quote</h2>
 
                         @if (session('contact_success'))
                             <div class="alert alert-success border-0 mb-4" role="alert">
@@ -37,7 +37,7 @@
                             </div>
                         @endif
 
-                        <form action="{{ route('contact.submit') }}" method="POST" novalidate>
+                        <form action="{{ route('contact.submit') }}" method="POST" enctype="multipart/form-data" novalidate>
                             @csrf
                             <div class="row g-3">
                                 <div class="col-md-6">
@@ -46,14 +46,23 @@
                                     @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="contactPhone" class="form-label eb-form-label">Phone Number *</label>
+                                    <label for="contactPhone" class="form-label eb-form-label">Preferred Contact Number *</label>
                                     <input type="tel" class="form-control eb-form-control @error('phone') is-invalid @enderror" id="contactPhone" name="phone" value="{{ old('phone') }}" placeholder="e.g. 0310 9436724" required>
                                     @error('phone')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="contactEmail" class="form-label eb-form-label">Email Address *</label>
-                                    <input type="email" class="form-control eb-form-control @error('email') is-invalid @enderror" id="contactEmail" name="email" value="{{ old('email') }}" placeholder="you@example.com" required>
+                                    <label for="contactEmail" class="form-label eb-form-label">Email Address (Optional)</label>
+                                    <input type="email" class="form-control eb-form-control @error('email') is-invalid @enderror" id="contactEmail" name="email" value="{{ old('email') }}" placeholder="you@example.com">
                                     @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="preferredContact" class="form-label eb-form-label">Preferred Contact Method</label>
+                                    <select class="form-select eb-form-control @error('preferred_contact_method') is-invalid @enderror" id="preferredContact" name="preferred_contact_method">
+                                        <option value="" {{ old('preferred_contact_method') ? '' : 'selected' }}>Any method</option>
+                                        @foreach (['Phone Call', 'WhatsApp', 'Email'] as $method)
+                                            <option value="{{ $method }}" {{ old('preferred_contact_method') === $method ? 'selected' : '' }}>{{ $method }}</option>
+                                        @endforeach
+                                    </select>
                                 </div>
                                 <div class="col-md-6">
                                     <label for="contactEventType" class="form-label eb-form-label">Event Type *</label>
@@ -64,28 +73,57 @@
                                                 {{ $service['title'] }}
                                             </option>
                                         @endforeach
-                                        <option value="Custom Celebration" {{ old('event_type') === 'Custom Celebration' ? 'selected' : '' }}>Custom Celebration</option>
+                                        @foreach (['Wedding', 'Corporate Event', 'Conference', 'Birthday Celebration', 'Community Event', 'Custom Celebration'] as $evtType)
+                                            <option value="{{ $evtType }}" {{ old('event_type') === $evtType ? 'selected' : '' }}>{{ $evtType }}</option>
+                                        @endforeach
                                     </select>
                                     @error('event_type')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                 </div>
                                 <div class="col-md-6">
-                                    <label for="contactEventDate" class="form-label eb-form-label">Preferred Event Date</label>
-                                    <input type="text" class="form-control eb-form-control @error('event_date') is-invalid @enderror" id="contactEventDate" name="event_date" value="{{ old('event_date') }}" placeholder="e.g. October 18, 2026">
-                                    @error('event_date')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="contactLocation" class="form-label eb-form-label">Event Location / Venue</label>
-                                    <input type="text" class="form-control eb-form-control @error('event_location') is-invalid @enderror" id="contactLocation" name="event_location" value="{{ old('event_location') }}" placeholder="e.g. Gilgit or Venue Name">
+                                    <label for="contactLocation" class="form-label eb-form-label">Event Venue / Location *</label>
+                                    <input type="text" class="form-control eb-form-control @error('event_location') is-invalid @enderror" id="contactLocation" name="event_location" value="{{ old('event_location') }}" placeholder="e.g. Gilgit or Venue Name" required>
                                     @error('event_location')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                 </div>
-                                <div class="col-12">
-                                    <label for="contactBudget" class="form-label eb-form-label">Estimated Budget (Optional)</label>
-                                    <input type="text" class="form-control eb-form-control @error('estimated_budget') is-invalid @enderror" id="contactBudget" name="estimated_budget" value="{{ old('estimated_budget') }}" placeholder="Share your approximate budget or leave blank to discuss">
-                                    @error('estimated_budget')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                <div class="col-md-4">
+                                    <label for="contactEventDate" class="form-label eb-form-label">Preferred Event Date</label>
+                                    <input type="text" class="form-control eb-form-control @error('event_date') is-invalid @enderror" id="contactEventDate" name="event_date" value="{{ old('event_date') }}" placeholder="e.g. October 18, 2026">
                                 </div>
+                                <div class="col-md-4">
+                                    <label for="contactEventTime" class="form-label eb-form-label">Approximate Time</label>
+                                    <input type="text" class="form-control eb-form-control @error('event_time') is-invalid @enderror" id="contactEventTime" name="event_time" value="{{ old('event_time') }}" placeholder="e.g. Evening 6:00 PM">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="contactGuests" class="form-label eb-form-label">Expected Guests</label>
+                                    <input type="number" class="form-control eb-form-control @error('expected_guests') is-invalid @enderror" id="contactGuests" name="expected_guests" value="{{ old('expected_guests') }}" min="1" max="50000" placeholder="e.g. 150">
+                                </div>
+
                                 <div class="col-12">
-                                    <label for="contactMessage" class="form-label eb-form-label">Tell us about your vision *</label>
-                                    <textarea class="form-control eb-form-control @error('message') is-invalid @enderror" id="contactMessage" name="message" rows="4" placeholder="Estimated guest count, venue ideas, or goals for your event..." required>{{ old('message') }}</textarea>
+                                    <label class="form-label eb-form-label d-block">Services Required (Optional)</label>
+                                    <div class="row g-2">
+                                        @foreach (['Full Event Planning', 'Stage & Venue Setup', 'Floral & Decoration', 'Sound & Lighting', 'Seating & Canopy/Tent', 'Catering Coordination'] as $srvOption)
+                                            <div class="col-sm-6">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" name="services_required[]" value="{{ $srvOption }}" id="srv_{{ \Illuminate\Support\Str::slug($srvOption) }}" {{ in_array($srvOption, (array) old('services_required', []), true) ? 'checked' : '' }}>
+                                                    <label class="form-check-label small" for="srv_{{ \Illuminate\Support\Str::slug($srvOption) }}">{{ $srvOption }}</label>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="contactBudget" class="form-label eb-form-label">Estimated Budget (Optional)</label>
+                                    <input type="text" class="form-control eb-form-control @error('estimated_budget') is-invalid @enderror" id="contactBudget" name="estimated_budget" value="{{ old('estimated_budget') }}" placeholder="Approximate budget or leave blank">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="referencePhoto" class="form-label eb-form-label">Reference Photo (Optional)</label>
+                                    <input type="file" class="form-control eb-form-control @error('reference_photo') is-invalid @enderror" id="referencePhoto" name="reference_photo" accept=".jpg,.jpeg,.png,.webp">
+                                    @error('reference_photo')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="contactMessage" class="form-label eb-form-label">Special Requirements &amp; Vision *</label>
+                                    <textarea class="form-control eb-form-control @error('message') is-invalid @enderror" id="contactMessage" name="message" rows="4" placeholder="Theme ideas, special arrangements, or any questions..." required>{{ old('message') }}</textarea>
                                     @error('message')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                 </div>
                                 <div class="col-12 pt-2">
@@ -104,7 +142,7 @@
                         <p class="eb-eyebrow mb-2">DIRECT CONTACT</p>
                         <h3 class="eb-card-title fs-4 mb-3">We&rsquo;d love to hear from you.</h3>
                         <p class="eb-body-copy mb-4">
-                            Reach out by phone or via our official Facebook page, or use the inquiry form to share early details about your upcoming gathering.
+                            Reach out by phone, WhatsApp, or via our official social channels, or use the inquiry form to share early details about your upcoming gathering.
                         </p>
 
                         <ul class="list-unstyled eb-contact-details mb-4">
@@ -140,6 +178,15 @@
                                     </a>
                                 </div>
                             </li>
+                            <li>
+                                <span class="eb-contact-icon"><i class="bi bi-youtube"></i></span>
+                                <div>
+                                    <span class="eb-meta-label">YouTube</span>
+                                    <a href="{{ config('eventbrightos.youtube_url') }}" target="_blank" rel="noopener noreferrer" class="eb-meta-value text-decoration-none">
+                                        {{ config('eventbrightos.youtube_label') }}
+                                    </a>
+                                </div>
+                            </li>
                         </ul>
 
                         <div class="d-grid gap-2 mb-4">
@@ -163,7 +210,7 @@
 
                         <p class="eb-eyebrow mb-2">WHAT HAPPENS NEXT</p>
                         <p class="eb-card-desc mb-0">
-                            Once we receive your note, we&rsquo;ll schedule an introductory call to discuss your vision, timeline, and recommended planning scope.
+                            Once we receive your note, we&rsquo;ll reach out via your preferred contact method to discuss your vision, timeline, and tailored quotation.
                         </p>
                     </div>
                 </div>

@@ -2,6 +2,14 @@
 
 namespace App\Support;
 
+use App\Models\Event;
+use App\Models\GalleryItem;
+use App\Models\Package;
+use App\Models\Service;
+use App\Models\Testimonial;
+use App\Models\Video;
+use Illuminate\Support\Facades\Schema;
+
 class EventData
 {
     public static function trustItems(): array
@@ -16,6 +24,25 @@ class EventData
 
     public static function services(): array
     {
+        if (Schema::hasTable('services') && Service::exists()) {
+            return Service::where('is_published', true)
+                ->orderBy('sort_order')
+                ->latest()
+                ->get()
+                ->map(static fn (Service $service): array => [
+                    'slug' => $service->slug,
+                    'category' => $service->category,
+                    'title' => $service->title,
+                    'description' => $service->description,
+                    'lead' => $service->lead ?? $service->description,
+                    'overview' => $service->overview ?? $service->description,
+                    'image' => $service->image,
+                    'deliverables' => $service->deliverables ?? [],
+                    'ideal_for' => $service->ideal_for ?? [],
+                ])
+                ->all();
+        }
+
         return [
             [
                 'slug' => 'stage-corporate-conferences',
@@ -81,6 +108,26 @@ class EventData
 
     public static function portfolioItems(): array
     {
+        if (Schema::hasTable('events') && Event::exists()) {
+            return Event::where('is_published', true)
+                ->orderBy('sort_order')
+                ->latest()
+                ->get()
+                ->map(static fn (Event $event): array => [
+                    'slug' => $event->slug,
+                    'category' => $event->category,
+                    'title' => $event->title,
+                    'subtitle' => $event->subtitle ?? '',
+                    'image' => $event->image,
+                    'format' => $event->format ?? 'Bespoke Event',
+                    'focus' => $event->focus ?? 'Design & Coordination',
+                    'summary' => $event->summary,
+                    'highlights' => $event->highlights ?? [],
+                    'gallery' => [$event->image],
+                ])
+                ->all();
+        }
+
         // Illustrative event concepts — replace with documented Eventbrightos projects as they become available.
         return [
             [
@@ -173,12 +220,43 @@ class EventData
 
     public static function testimonials(): array
     {
-        // Hidden until genuine client reviews are provided by Eventbrightos.
+        if (Schema::hasTable('testimonials') && Testimonial::where('is_published', true)->exists()) {
+            return Testimonial::where('is_published', true)
+                ->orderBy('sort_order')
+                ->latest()
+                ->get()
+                ->map(static fn (Testimonial $item): array => [
+                    'quote' => $item->quote,
+                    'author' => $item->author_name,
+                    'event' => $item->event_type,
+                    'rating' => $item->rating,
+                ])
+                ->all();
+        }
+
+        // Hidden until genuine client reviews are published from the Admin Dashboard.
         return [];
     }
 
     public static function videos(): array
     {
+        if (Schema::hasTable('videos') && Video::exists()) {
+            return Video::where('is_published', true)
+                ->orderBy('sort_order')
+                ->latest()
+                ->get()
+                ->map(static fn (Video $video): array => [
+                    'id' => $video->youtube_id,
+                    'title' => $video->title,
+                    'source_caption' => $video->source_caption ?? 'Official Eventbrightos Short',
+                    'category' => $video->category,
+                    'thumbnail' => $video->thumbnail,
+                    'embed_url' => 'https://www.youtube.com/embed/' . $video->youtube_id,
+                    'watch_url' => 'https://www.youtube.com/shorts/' . $video->youtube_id,
+                ])
+                ->all();
+        }
+
         // Only playable YouTube Shorts (copyright/embed-restricted videos removed).
         return [
             [
@@ -222,6 +300,21 @@ class EventData
 
     public static function galleryItems(): array
     {
+        if (Schema::hasTable('gallery_items') && GalleryItem::exists()) {
+            return GalleryItem::where('is_published', true)
+                ->orderBy('sort_order')
+                ->latest()
+                ->get()
+                ->map(static fn (GalleryItem $item): array => [
+                    'image' => $item->image,
+                    'category' => $item->category,
+                    'label' => $item->label,
+                    'tag' => $item->tag,
+                    'source_url' => $item->source_url,
+                ])
+                ->all();
+        }
+
         // Authentic media from official Eventbrightos channels.
         // Note: Brand emblem (eventbrightos-official-brand.jpg) is kept as a branding asset only.
         // Note: DPxQGUQkTsk, EfVTnXrBpmM, and jLUvq3biuwM are temporarily hidden from the Photo Gallery
@@ -260,6 +353,22 @@ class EventData
 
     public static function packages(): array
     {
+        if (Schema::hasTable('packages') && Package::exists()) {
+            return Package::where('is_published', true)
+                ->orderBy('sort_order')
+                ->latest()
+                ->get()
+                ->map(static fn (Package $pkg): array => [
+                    'name' => $pkg->name,
+                    'eyebrow' => $pkg->eyebrow,
+                    'pricing_label' => $pkg->pricing_label,
+                    'summary' => $pkg->summary,
+                    'featured' => $pkg->is_featured,
+                    'inclusions' => $pkg->inclusions ?? [],
+                ])
+                ->all();
+        }
+
         return [
             [
                 'name' => 'Essential Coordination',

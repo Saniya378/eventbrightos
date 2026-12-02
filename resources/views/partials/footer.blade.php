@@ -22,6 +22,9 @@
                     <a href="{{ config('eventbrightos.facebook_url') }}" target="_blank" rel="noopener noreferrer" class="eb-social-link" aria-label="Eventbrightos Facebook Page">
                         <i class="bi bi-facebook"></i>
                     </a>
+                    <a href="{{ config('eventbrightos.youtube_url') }}" target="_blank" rel="noopener noreferrer" class="eb-social-link" aria-label="Eventbrightos YouTube Channel">
+                        <i class="bi bi-youtube"></i>
+                    </a>
                     <a href="{{ config('eventbrightos.phone_href') }}" class="eb-social-link" aria-label="Call Eventbrightos">
                         <i class="bi bi-telephone"></i>
                     </a>
@@ -50,6 +53,7 @@
                 <ul class="list-unstyled eb-footer-links mb-0">
                     <li><a href="{{ route('gallery') }}">Event Gallery</a></li>
                     <li><a href="{{ route('videos') }}">Video Gallery</a></li>
+                    <li><a href="{{ route('testimonials') }}">Testimonials</a></li>
                     <li><a href="{{ route('packages') }}">Planning Packages</a></li>
                     <li><a href="{{ route('contact') }}">Book Consultation</a></li>
                 </ul>
@@ -76,6 +80,10 @@
                     <li>
                         <i class="bi bi-facebook eb-text-gold"></i>
                         <a href="{{ config('eventbrightos.facebook_url') }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-reset">{{ config('eventbrightos.facebook_label') }}</a>
+                    </li>
+                    <li>
+                        <i class="bi bi-youtube eb-text-gold"></i>
+                        <a href="{{ config('eventbrightos.youtube_url') }}" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-reset">{{ config('eventbrightos.youtube_label') }}</a>
                     </li>
                 </ul>
             </div>

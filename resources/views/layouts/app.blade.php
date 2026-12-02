@@ -18,6 +18,27 @@
 
     <!-- Eventbrightos Custom Stylesheet -->
     <link href="{{ asset('css/eventbrightos.css') }}" rel="stylesheet">
+
+    {{-- LocalBusiness SEO Structured Data --}}
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'EventPlanner',
+            'name' => config('eventbrightos.name'),
+            'url' => url('/'),
+            'telephone' => config('eventbrightos.phone'),
+            'address' => [
+                '@type' => 'PostalAddress',
+                'addressLocality' => 'Gilgit',
+                'addressRegion' => 'Gilgit-Baltistan',
+                'addressCountry' => 'PK',
+            ],
+            'sameAs' => [
+                config('eventbrightos.facebook_url'),
+                config('eventbrightos.youtube_url'),
+            ],
+        ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+    </script>
     @stack('styles')
 </head>
 <body class="eb-body">
@@ -29,6 +50,17 @@
     </main>
 
     @include('partials.footer')
+
+    @if (config('eventbrightos.whatsapp_enabled') && config('eventbrightos.whatsapp_number'))
+        <a href="https://wa.me/{{ config('eventbrightos.whatsapp_number') }}?text={{ rawurlencode('Assalam-o-Alaikum Eventbrightos, I would like to inquire about planning an event.') }}"
+           class="eb-whatsapp-float"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Chat with Eventbrightos on WhatsApp"
+           title="Chat on WhatsApp">
+            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+        </a>
+    @endif
 
     <!-- Local Bootstrap 5.3 JS Bundle -->
     <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>

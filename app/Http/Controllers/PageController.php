@@ -3,10 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Inquiry;
+use App\Models\Testimonial;
+use App\Models\User;
+use App\Notifications\InquiryReceivedNotification;
 use App\Support\EventData;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\View\View;
 
 class PageController extends Controller
@@ -73,6 +77,36 @@ class PageController extends Controller
         ]);
     }
 
+    public function testimonials(): View
+    {
+        return view('pages.testimonials', [
+            'testimonials' => EventData::testimonials(),
+        ]);
+    }
+
+    public function submitTestimonial(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'author_name' => ['required', 'string', 'max:120'],
+            'event_type' => ['required', 'string', 'max:120'],
+            'rating' => ['required', 'integer', 'min:1', 'max:5'],
+            'quote' => ['required', 'string', 'max:1000'],
+        ]);
+
+        Testimonial::create([
+            'author_name' => $validated['author_name'],
+            'event_type' => $validated['event_type'],
+            'rating' => (int) $validated['rating'],
+            'quote' => $validated['quote'],
+            'is_published' => false,
+            'sort_order' => (int) (Testimonial::max('sort_order') + 1),
+        ]);
+
+        return redirect()
+            ->route('testimonials')
+            ->with('testimonial_success', 'Thank you, ' . $validated['author_name'] . '! Your review has been submitted and will appear after admin approval.');
+    }
+
     public function packages(): View
     {
         return view('pages.packages', [
@@ -92,15 +126,46 @@ class PageController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'phone' => ['required', 'string', 'max:40'],
-            'email' => ['required', 'email', 'max:150'],
+            'email' => ['nullable', 'email', 'max:150'],
+            'preferred_contact_method' => ['nullable', 'in:Phone Call,WhatsApp,Email'],
             'event_type' => ['required', 'string', 'max:100'],
             'event_date' => ['nullable', 'string', 'max:80'],
-            'event_location' => ['nullable', 'string', 'max:150'],
+            'event_time' => ['nullable', 'string', 'max:60'],
+            'event_location' => ['required', 'string', 'max:150'],
+            'expected_guests' => ['nullable', 'integer', 'min:1', 'max:50000'],
+            'services_required' => ['nullable', 'array'],
+            'services_required.*' => ['string', 'max:100'],
             'estimated_budget' => ['nullable', 'string', 'max:80'],
             'message' => ['required', 'string', 'max:2000'],
+            'reference_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ]);
 
-        $inquiry = Inquiry::create($validated);
+        $referencePhotoPath = null;
+        if ($request->hasFile('reference_photo')) {
+            $referencePhotoPath = 'storage/' . $request->file('reference_photo')->store('inquiry-references', 'public');
+        }
+
+        $inquiry = Inquiry::create([
+            'name' => $validated['name'],
+            'phone' => $validated['phone'],
+            'email' => $validated['email'] ?? null,
+            'preferred_contact_method' => $validated['preferred_contact_method'] ?? null,
+            'event_type' => $validated['event_type'],
+            'event_date' => $validated['event_date'] ?? null,
+            'event_time' => $validated['event_time'] ?? null,
+            'event_location' => $validated['event_location'],
+            'expected_guests' => $validated['expected_guests'] ?? null,
+            'services_required' => $validated['services_required'] ?? null,
+            'estimated_budget' => $validated['estimated_budget'] ?? null,
+            'message' => $validated['message'],
+            'reference_photo_path' => $referencePhotoPath,
+            'status' => 'pending',
+        ]);
+
+        $admins = User::where('is_admin', true)->get();
+        if ($admins->isNotEmpty()) {
+            Notification::send($admins, new InquiryReceivedNotification($inquiry));
+        }
 
         Log::info('New Eventbrightos public inquiry submitted', [
             'inquiry_id' => $inquiry->id,

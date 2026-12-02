@@ -1,16 +1,18 @@
+@php
+    $promoEyebrow = \App\Models\SiteSetting::getValue('promo_eyebrow', 'READY TO BEGIN?');
+    $promoTitle = \App\Models\SiteSetting::getValue('promo_title', 'Your next memorable event starts with a conversation.');
+    $promoCta = \App\Models\SiteSetting::getValue('promo_cta_text', 'Book a Consultation');
+@endphp
 <section class="eb-cta-banner" id="contact">
     <div class="container">
         <div class="row align-items-center g-4">
             <div class="col-lg-8">
-                <p class="eb-eyebrow eb-text-gold-light mb-2">READY TO BEGIN?</p>
-                <h2 class="eb-cta-title mb-0">
-                    Your next memorable event<br class="d-none d-md-inline">
-                    starts with a conversation.
-                </h2>
+                <p class="eb-eyebrow eb-text-gold-light mb-2">{{ $promoEyebrow }}</p>
+                <h2 class="eb-cta-title mb-0">{{ $promoTitle }}</h2>
             </div>
             <div class="col-lg-4 text-lg-end">
                 <button type="button" class="btn eb-btn-gold" data-bs-toggle="modal" data-bs-target="#consultationModal">
-                    Book a Consultation <i class="bi bi-arrow-right ms-2"></i>
+                    {{ $promoCta }} <i class="bi bi-arrow-right ms-2"></i>
                 </button>
             </div>
         </div>
@@ -40,9 +42,13 @@
                             <label for="modalClientPhone" class="form-label eb-form-label">Phone Number *</label>
                             <input type="tel" class="form-control eb-form-control" id="modalClientPhone" name="phone" placeholder="e.g. 0310 9436724" required>
                         </div>
-                        <div class="col-12">
-                            <label for="modalClientEmail" class="form-label eb-form-label">Email Address *</label>
-                            <input type="email" class="form-control eb-form-control" id="modalClientEmail" name="email" placeholder="you@example.com" required>
+                        <div class="col-sm-6">
+                            <label for="modalClientEmail" class="form-label eb-form-label">Email Address (Optional)</label>
+                            <input type="email" class="form-control eb-form-control" id="modalClientEmail" name="email" placeholder="you@example.com">
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="modalExpectedGuests" class="form-label eb-form-label">Expected Guests</label>
+                            <input type="number" class="form-control eb-form-control" id="modalExpectedGuests" name="expected_guests" min="1" placeholder="e.g. 150">
                         </div>
                         <div class="col-sm-6">
                             <label for="modalEventType" class="form-label eb-form-label">Event Type *</label>
@@ -57,6 +63,10 @@
                         <div class="col-sm-6">
                             <label for="modalEventDate" class="form-label eb-form-label">Preferred Date</label>
                             <input type="text" class="form-control eb-form-control" id="modalEventDate" name="event_date" placeholder="e.g. Autumn 2026">
+                        </div>
+                        <div class="col-12">
+                            <label for="modalEventLocation" class="form-label eb-form-label">Event Location / City *</label>
+                            <input type="text" class="form-control eb-form-control" id="modalEventLocation" name="event_location" placeholder="e.g. Gilgit or Venue Name" required>
                         </div>
                         <div class="col-12">
                             <label for="modalEventNotes" class="form-label eb-form-label">Tell us about your vision *</label>
