@@ -15,8 +15,8 @@
         <div class="container">
             <div class="row g-5">
                 {{-- Booking & Quotation Form --}}
-                <div class="col-lg-7">
-                    <div class="eb-contact-form-card">
+                <div class="col-lg-7 eb-reveal">
+                    <div class="eb-contact-form-card shadow-sm">
                         <p class="eb-eyebrow mb-2">BOOKING &amp; QUOTATION FORM</p>
                         <h2 class="eb-section-title fs-3 mb-4">Request a Consultation or Quote</h2>
 
@@ -66,22 +66,27 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label for="contactEventType" class="form-label eb-form-label">Event Type *</label>
+                                    @php $selectedEventType = old('event_type', request()->query('event_type', '')); @endphp
                                     <select class="form-select eb-form-control @error('event_type') is-invalid @enderror" id="contactEventType" name="event_type" required>
-                                        <option value="" disabled {{ old('event_type') ? '' : 'selected' }}>Select an occasion...</option>
-                                        @foreach ($services as $service)
-                                            <option value="{{ $service['title'] }}" {{ old('event_type') === $service['title'] ? 'selected' : '' }}>
-                                                {{ $service['title'] }}
-                                            </option>
-                                        @endforeach
-                                        @foreach (['Wedding', 'Corporate Event', 'Conference', 'Birthday Celebration', 'Community Event', 'Custom Celebration'] as $evtType)
-                                            <option value="{{ $evtType }}" {{ old('event_type') === $evtType ? 'selected' : '' }}>{{ $evtType }}</option>
-                                        @endforeach
+                                        <option value="" disabled {{ $selectedEventType ? '' : 'selected' }}>Select an occasion...</option>
+                                        <optgroup label="Signature Services">
+                                            @foreach ($services as $service)
+                                                <option value="{{ $service['title'] }}" {{ $selectedEventType === $service['title'] ? 'selected' : '' }}>
+                                                    {{ $service['title'] }}
+                                                </option>
+                                            @endforeach
+                                        </optgroup>
+                                        <optgroup label="Other Occasions">
+                                            @foreach (['Wedding', 'Corporate Event', 'Conference', 'Community Event', 'Custom Celebration'] as $evtType)
+                                                <option value="{{ $evtType }}" {{ $selectedEventType === $evtType ? 'selected' : '' }}>{{ $evtType }}</option>
+                                            @endforeach
+                                        </optgroup>
                                     </select>
                                     @error('event_type')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                 </div>
                                 <div class="col-md-6">
                                     <label for="contactLocation" class="form-label eb-form-label">Event Venue / Location *</label>
-                                    <input type="text" class="form-control eb-form-control @error('event_location') is-invalid @enderror" id="contactLocation" name="event_location" value="{{ old('event_location') }}" placeholder="e.g. Gilgit or Venue Name" required>
+                                    <input type="text" class="form-control eb-form-control @error('event_location') is-invalid @enderror" id="contactLocation" name="event_location" value="{{ old('event_location', request()->query('event_location', '')) }}" placeholder="e.g. Gilgit or Venue Name" required>
                                     @error('event_location')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                 </div>
                                 <div class="col-md-4">
@@ -94,16 +99,19 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label for="contactGuests" class="form-label eb-form-label">Expected Guests</label>
-                                    <input type="number" class="form-control eb-form-control @error('expected_guests') is-invalid @enderror" id="contactGuests" name="expected_guests" value="{{ old('expected_guests') }}" min="1" max="50000" placeholder="e.g. 150">
+                                    <input type="number" class="form-control eb-form-control @error('expected_guests') is-invalid @enderror" id="contactGuests" name="expected_guests" value="{{ old('expected_guests', request()->query('expected_guests', '')) }}" min="1" max="50000" placeholder="e.g. 150">
                                 </div>
 
                                 <div class="col-12">
                                     <label class="form-label eb-form-label d-block">Services Required (Optional)</label>
+                                    @php
+                                        $preselectedServices = (array) old('services_required', request()->query('services', []));
+                                    @endphp
                                     <div class="row g-2">
-                                        @foreach (['Full Event Planning', 'Stage & Venue Setup', 'Floral & Decoration', 'Sound & Lighting', 'Seating & Canopy/Tent', 'Catering Coordination'] as $srvOption)
+                                        @foreach (['Full Event Planning', 'Stage & Venue Setup', 'Floral & Decoration', 'Sound & Lighting', 'Seating & Canopy/Tent', 'Catering Coordination', 'Photography & Videography'] as $srvOption)
                                             <div class="col-sm-6">
                                                 <div class="form-check">
-                                                    <input class="form-check-input" type="checkbox" name="services_required[]" value="{{ $srvOption }}" id="srv_{{ \Illuminate\Support\Str::slug($srvOption) }}" {{ in_array($srvOption, (array) old('services_required', []), true) ? 'checked' : '' }}>
+                                                    <input class="form-check-input" type="checkbox" name="services_required[]" value="{{ $srvOption }}" id="srv_{{ \Illuminate\Support\Str::slug($srvOption) }}" {{ in_array($srvOption, $preselectedServices, true) ? 'checked' : '' }}>
                                                     <label class="form-check-label small" for="srv_{{ \Illuminate\Support\Str::slug($srvOption) }}">{{ $srvOption }}</label>
                                                 </div>
                                             </div>
@@ -113,7 +121,7 @@
 
                                 <div class="col-md-6">
                                     <label for="contactBudget" class="form-label eb-form-label">Estimated Budget (Optional)</label>
-                                    <input type="text" class="form-control eb-form-control @error('estimated_budget') is-invalid @enderror" id="contactBudget" name="estimated_budget" value="{{ old('estimated_budget') }}" placeholder="Approximate budget or leave blank">
+                                    <input type="text" class="form-control eb-form-control @error('estimated_budget') is-invalid @enderror" id="contactBudget" name="estimated_budget" value="{{ old('estimated_budget', request()->query('estimated_budget', '')) }}" placeholder="Approximate budget or leave blank">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="referencePhoto" class="form-label eb-form-label">Reference Photo (Optional)</label>
@@ -137,7 +145,7 @@
                 </div>
 
                 {{-- Direct Contact Details --}}
-                <div class="col-lg-5">
+                <div class="col-lg-5 eb-reveal eb-reveal-delay-1">
                     <div class="eb-sidebar-card h-100">
                         <p class="eb-eyebrow mb-2">DIRECT CONTACT</p>
                         <h3 class="eb-card-title fs-4 mb-3">We&rsquo;d love to hear from you.</h3>
@@ -208,10 +216,21 @@
 
                         <hr class="eb-border-subtle my-4">
 
-                        <p class="eb-eyebrow mb-2">WHAT HAPPENS NEXT</p>
-                        <p class="eb-card-desc mb-0">
-                            Once we receive your note, we&rsquo;ll reach out via your preferred contact method to discuss your vision, timeline, and tailored quotation.
-                        </p>
+                        <p class="eb-eyebrow mb-3">WHAT HAPPENS NEXT</p>
+                        <ol class="list-unstyled mb-0 small d-flex flex-column gap-2">
+                            <li class="d-flex align-items-start gap-2">
+                                <span class="badge rounded-pill text-bg-dark">1</span>
+                                <span class="text-muted"><strong class="text-dark">Vision Review:</strong> We review your date, guest count, and preferences.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span class="badge rounded-pill text-bg-dark">2</span>
+                                <span class="text-muted"><strong class="text-dark">Tailored Quote:</strong> We reach out via your preferred method with ideas &amp; pricing.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span class="badge rounded-pill text-bg-dark">3</span>
+                                <span class="text-muted"><strong class="text-dark">Design &amp; Celebrate:</strong> We lock in your concept and handle every detail.</span>
+                            </li>
+                        </ol>
                     </div>
                 </div>
             </div>

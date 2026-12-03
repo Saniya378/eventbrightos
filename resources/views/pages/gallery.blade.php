@@ -29,7 +29,7 @@
             {{-- Gallery Grid --}}
             <div class="row g-4 justify-content-center" id="ebGalleryGrid">
                 @foreach ($galleryItems as $item)
-                    <div class="col-sm-6 col-lg-3 eb-gallery-col" data-category="{{ $item['category'] }}">
+                    <div class="col-sm-6 col-lg-3 eb-gallery-col eb-reveal eb-reveal-delay-{{ min($loop->iteration, 3) }}" data-category="{{ $item['category'] }}">
                         <figure class="eb-gallery-card mb-0">
                             <div class="eb-card-img-wrap eb-gallery-img-wrap">
                                 <img src="{{ asset($item['image']) }}" alt="{{ $item['label'] }} — Eventbrightos" class="eb-card-img eb-gallery-img" loading="lazy">

@@ -16,7 +16,7 @@
     <section class="eb-section eb-bg-white">
         <div class="container">
             <div class="row g-5 align-items-start">
-                <div class="col-lg-7">
+                <div class="col-lg-7 eb-reveal">
                     <div class="eb-about-media mb-4">
                         <img src="{{ asset($service['image']) }}" alt="{{ $service['title'] }}" class="eb-about-img">
                     </div>
@@ -26,7 +26,7 @@
                     <p class="eb-body-copy mb-4">{{ $service['overview'] }}</p>
 
                     <h3 class="eb-card-title mb-3">What&rsquo;s Included</h3>
-                    <ul class="list-unstyled eb-check-list mb-0">
+                    <ul class="list-unstyled eb-check-list mb-5">
                         @foreach ($service['deliverables'] as $deliverable)
                             <li>
                                 <i class="bi bi-check2-circle eb-text-gold"></i>
@@ -34,6 +34,26 @@
                             </li>
                         @endforeach
                     </ul>
+
+                    @php
+                        $serviceGallery = $service['gallery'] ?? [$service['image']];
+                    @endphp
+                    <h3 class="eb-card-title mb-3">Service Gallery &amp; Setup Snapshots</h3>
+                    <div class="row g-3">
+                        @foreach ($serviceGallery as $idx => $img)
+                            <div class="col-6 col-sm-4">
+                                <button type="button"
+                                        class="eb-thumb-wrap w-100 p-0 border-0 bg-transparent eb-lightbox-trigger"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#ebGalleryLightbox"
+                                        data-img="{{ asset($img) }}"
+                                        data-title="{{ $service['title'] }} — Photo {{ $idx + 1 }}"
+                                        data-tag="{{ $service['category'] }}">
+                                    <img src="{{ asset($img) }}" alt="{{ $service['title'] }} photo {{ $idx + 1 }}" class="eb-thumb-img" loading="lazy">
+                                </button>
+                            </div>
+                        @endforeach
+                    </div>
                 </div>
 
                 <div class="col-lg-5">
@@ -52,7 +72,7 @@
                             Ready to discuss your date, venue, and guest experience? Request a tailored proposal with our planning team.
                         </p>
                         <div class="d-grid gap-2">
-                            <a href="{{ route('contact') }}" class="btn eb-btn-gold">
+                            <a href="{{ route('contact', ['event_type' => $service['title']]) }}" class="btn eb-btn-gold">
                                 Book a Consultation <i class="bi bi-arrow-right ms-2"></i>
                             </a>
                             <a href="{{ route('packages') }}" class="btn eb-btn-outline-dark">
@@ -97,4 +117,22 @@
     </section>
 
     @include('partials.home.cta-banner')
+
+    {{-- Lightbox Modal --}}
+    <div class="modal fade" id="ebGalleryLightbox" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content eb-modal-content">
+                <div class="modal-header border-0 pb-2">
+                    <div>
+                        <p class="eb-eyebrow mb-0" id="ebLightboxTag"></p>
+                        <h5 class="modal-title eb-modal-title fs-5" id="ebLightboxTitle"></h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <img src="" alt="" id="ebLightboxImg" class="w-100 rounded" style="max-height: 70vh; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection

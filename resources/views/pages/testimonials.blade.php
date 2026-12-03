@@ -54,9 +54,9 @@
             @endif
 
             {{-- Customer Review Submission Form --}}
-            <div class="row justify-content-center">
+            <div class="row justify-content-center eb-reveal">
                 <div class="col-lg-8">
-                    <div class="eb-contact-form-card">
+                    <div class="eb-contact-form-card shadow-sm">
                         <p class="eb-eyebrow mb-2">LEAVE A REVIEW</p>
                         <h2 class="eb-section-title fs-3 mb-2">Share your experience with Eventbrightos</h2>
                         <p class="eb-card-desc mb-4">Your feedback is reviewed by our team before being published on the website.</p>

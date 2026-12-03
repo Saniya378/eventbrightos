@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Eventbrightos — Bespoke Event Planning & Design')</title>
     <meta name="description" content="@yield('meta_description', 'Turning your ideas into memorable experiences. Bespoke weddings, corporate gatherings, and milestone celebrations crafted with precision and warmth.')">
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/eventbrightos/eventbrightos-official-brand.jpg') }}">
 
     <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Clean Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,17 +51,6 @@
     </main>
 
     @include('partials.footer')
-
-    @if (config('eventbrightos.whatsapp_enabled') && config('eventbrightos.whatsapp_number'))
-        <a href="https://wa.me/{{ config('eventbrightos.whatsapp_number') }}?text={{ rawurlencode('Assalam-o-Alaikum Eventbrightos, I would like to inquire about planning an event.') }}"
-           class="eb-whatsapp-float"
-           target="_blank"
-           rel="noopener noreferrer"
-           aria-label="Chat with Eventbrightos on WhatsApp"
-           title="Chat on WhatsApp">
-            <i class="bi bi-whatsapp" aria-hidden="true"></i>
-        </a>
-    @endif
 
     <!-- Local Bootstrap 5.3 JS Bundle -->
     <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>

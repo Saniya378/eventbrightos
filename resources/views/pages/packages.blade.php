@@ -15,7 +15,7 @@
         <div class="container">
             <div class="row g-4 align-items-stretch">
                 @foreach ($packages as $package)
-                    <div class="col-lg-4">
+                    <div class="col-lg-4 eb-reveal eb-reveal-delay-{{ min($loop->iteration, 3) }}">
                         <div class="eb-package-card {{ $package['featured'] ? 'is-featured' : '' }} h-100 d-flex flex-column">
                             <div class="mb-4">
                                 <p class="eb-eyebrow mb-2">{{ $package['eyebrow'] }}</p>
@@ -60,6 +60,8 @@
             </div>
         </div>
     </section>
+
+    @include('partials.home.budget-estimator')
 
     @include('partials.home.cta-banner')
 @endsection

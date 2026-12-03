@@ -1,6 +1,6 @@
 <section class="eb-section eb-bg-white" id="video-gallery">
     <div class="container">
-        <div class="row align-items-end mb-5 g-3">
+        <div class="row align-items-end mb-5 g-3 eb-reveal">
             <div class="col-lg-8">
                 <p class="eb-eyebrow mb-2">VIDEO HIGHLIGHTS</p>
                 <h2 class="eb-section-title mb-2">Eventbrightos in motion.</h2>

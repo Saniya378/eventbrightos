@@ -22,10 +22,29 @@ class PageController extends Controller
         ]);
     }
 
-    public function services(): View
+    public function services(Request $request): View
     {
+        $allServices = EventData::services();
+        $categories = array_values(array_unique(array_column($allServices, 'category')));
+
+        $search = trim((string) $request->query('search', ''));
+        $selectedCategory = trim((string) $request->query('category', ''));
+
+        $filtered = array_values(array_filter($allServices, static function (array $service) use ($search, $selectedCategory): bool {
+            $matchesCategory = $selectedCategory === '' || strcasecmp($service['category'], $selectedCategory) === 0;
+            $matchesSearch = $search === ''
+                || stripos($service['title'], $search) !== false
+                || stripos($service['category'], $search) !== false
+                || stripos($service['description'], $search) !== false;
+
+            return $matchesCategory && $matchesSearch;
+        }));
+
         return view('pages.services.index', [
-            'services' => EventData::services(),
+            'services' => $filtered,
+            'categories' => $categories,
+            'search' => $search,
+            'selectedCategory' => $selectedCategory,
             'features' => EventData::features(),
         ]);
     }

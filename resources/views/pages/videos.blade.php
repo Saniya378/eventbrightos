@@ -15,7 +15,7 @@
         <div class="container">
             <div class="row g-4 justify-content-center">
                 @foreach ($videos as $video)
-                    <div class="col-sm-6 col-lg-3">
+                    <div class="col-sm-6 col-lg-3 eb-reveal eb-reveal-delay-{{ min($loop->iteration, 3) }}">
                         @include('partials.video-card', ['video' => $video, 'enableScrollAutoplay' => true])
                     </div>
                 @endforeach

@@ -17,9 +17,15 @@ class PublicPagesTest extends TestCase
             '/',
             '/about',
             '/services',
+            '/services/mehndi-ceremony',
+            '/services/mayoun-setup',
+            '/services/nikkah-ceremony',
+            '/services/barat-reception',
+            '/services/walima-reception',
+            '/services/engagement-ceremony',
+            '/services/birthday-celebrations',
+            '/services/anniversary-celebrations',
             '/services/stage-corporate-conferences',
-            '/services/weddings-gala-celebrations',
-            '/services/private-social-soirees',
             '/events',
             '/events/a-gathering-with-purpose',
             '/events/an-evening-to-remember',
@@ -34,6 +40,7 @@ class PublicPagesTest extends TestCase
         foreach ($routes as $uri) {
             $response = $this->get($uri);
             $response->assertStatus(200);
+            $response->assertSee('eventbrightos-official-brand.jpg');
             $response->assertSee('0310 9436724');
             $response->assertSee('Gilgit, Gilgit-Baltistan, Pakistan');
             $response->assertSee('https://www.facebook.com/eventbrightos.pk');
@@ -132,8 +139,8 @@ class PublicPagesTest extends TestCase
         $gallery = $this->get('/gallery');
         $gallery->assertStatus(200);
 
-        // Brand emblem must not be shown as a gallery photo card, though file stays on disk
-        $gallery->assertDontSee('eventbrightos-official-brand.jpg');
+        // Brand emblem must not be shown as a gallery photo card (only used as site logo/favicon)
+        $gallery->assertDontSee('Eventbrightos Official Facebook Brand Emblem');
         $this->assertFileExists(public_path('images/eventbrightos/eventbrightos-official-brand.jpg'));
 
         // Child-featuring thumbnails are hidden from gallery while files stay on disk
@@ -167,5 +174,69 @@ class PublicPagesTest extends TestCase
         $home->assertSee('vendor/bootstrap/js/bootstrap.bundle.min.js');
         $home->assertSee('vendor/bootstrap-icons/bootstrap-icons.min.css');
         $home->assertDontSee('cdn.jsdelivr.net');
+    }
+
+    public function test_services_search_category_filter_and_contact_preselection_work(): void
+    {
+        $this->get('/services?search=Mehndi')
+            ->assertStatus(200)
+            ->assertSee('Mehndi Ceremony')
+            ->assertDontSee('Barat Reception');
+
+        $this->get('/services?category=Nikkah')
+            ->assertStatus(200)
+            ->assertSee('Nikkah Ceremony')
+            ->assertDontSee('Birthday Celebrations');
+
+        $this->get('/contact?event_type=Mehndi+Ceremony')
+            ->assertStatus(200)
+            ->assertSee('value="Mehndi Ceremony" selected', false);
+    }
+
+    public function test_photography_service_and_hero_quick_quote_prefill_work(): void
+    {
+        $this->get('/services?category=Photography')
+            ->assertStatus(200)
+            ->assertSee('Event Photography &amp; Videography', false)
+            ->assertDontSee('Mehndi Ceremony');
+
+        $this->get('/services/event-photography')
+            ->assertStatus(200)
+            ->assertSee('Event Photography &amp; Videography', false);
+
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertDontSee('eb-whatsapp-float')
+            ->assertSee('eb-hero-live-pill')
+            ->assertSee('eb-celebration-marquee')
+            ->assertSee('homeServiceFilters')
+            ->assertSee('eb-experience-band')
+            ->assertSee('ebCompareWrap')
+            ->assertSee('ebMoodTabs')
+            ->assertSee('ebEstOccasion')
+            ->assertSee('eb-quick-quote-bar')
+            ->assertSee('Get Free Quote')
+            ->assertSee('eb-reveal');
+
+        foreach ([
+            'mehndi-stage.jpg',
+            'mayoun-setup.jpg',
+            'nikkah-ceremony.jpg',
+            'barat-reception.jpg',
+            'walima-reception.jpg',
+            'birthday-celebration.jpg',
+            'event-photography.jpg',
+            'venue-before.jpg',
+            'venue-after.jpg',
+        ] as $themeImg) {
+            $this->assertFileExists(public_path('images/themes/' . $themeImg));
+        }
+
+        $this->get('/contact?event_type=Event+Photography+%26+Videography&expected_guests=250&event_location=Gilgit+Serena')
+            ->assertStatus(200)
+            ->assertSee('value="Event Photography &amp; Videography" selected', false)
+            ->assertSee('value="250"', false)
+            ->assertSee('value="Gilgit Serena"', false)
+            ->assertSee('Photography &amp; Videography', false);
     }
 }

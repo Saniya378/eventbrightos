@@ -2,7 +2,7 @@
     <div class="container">
         <div class="row align-items-center g-5">
             {{-- Left Column: Ballroom Photograph --}}
-            <div class="col-lg-6">
+            <div class="col-lg-6 eb-reveal">
                 <div class="eb-about-media">
                     <img src="{{ asset('images/about-ballroom.jpg') }}" alt="Elegant ballroom set with round banquet tables and chandeliers" class="eb-about-img" loading="lazy">
                 </div>

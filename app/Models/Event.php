@@ -12,6 +12,7 @@ class Event extends Model
         'title',
         'subtitle',
         'image',
+        'gallery',
         'format',
         'focus',
         'summary',
@@ -23,6 +24,7 @@ class Event extends Model
     protected function casts(): array
     {
         return [
+            'gallery' => 'array',
             'highlights' => 'array',
             'is_published' => 'boolean',
         ];

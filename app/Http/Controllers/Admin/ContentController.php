@@ -22,6 +22,10 @@ class ContentController extends Controller
                 'promo_eyebrow' => SiteSetting::getValue('promo_eyebrow', 'READY TO BEGIN?'),
                 'promo_title' => SiteSetting::getValue('promo_title', 'Your next memorable event starts with a conversation.'),
                 'promo_cta_text' => SiteSetting::getValue('promo_cta_text', 'Book a Consultation'),
+                'transformation_title' => SiteSetting::getValue('transformation_title', 'See how we transform an empty space.'),
+                'transformation_subtitle' => SiteSetting::getValue('transformation_subtitle', 'Drag the slider left or right to compare a bare venue before setup with our signature lit floral & stage transformation.'),
+                'transformation_before_image' => SiteSetting::getValue('transformation_before_image', 'images/themes/venue-before.jpg'),
+                'transformation_after_image' => SiteSetting::getValue('transformation_after_image', 'images/themes/venue-after.jpg'),
             ],
         ]);
     }
@@ -36,21 +40,38 @@ class ContentController extends Controller
             'promo_title' => ['required', 'string', 'max:200'],
             'promo_cta_text' => ['required', 'string', 'max:80'],
             'hero_image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'transformation_title' => ['nullable', 'string', 'max:200'],
+            'transformation_subtitle' => ['nullable', 'string', 'max:400'],
+            'transformation_before_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'transformation_after_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
 
         foreach (['hero_eyebrow', 'hero_subtitle', 'hero_trust', 'promo_eyebrow', 'promo_title', 'promo_cta_text'] as $key) {
             SiteSetting::setValue($key, $validated[$key]);
         }
 
-        if ($request->hasFile('hero_image_file')) {
-            $old = SiteSetting::getValue('hero_image');
-            if ($old && str_starts_with($old, 'storage/')) {
-                Storage::disk('public')->delete(substr($old, 8));
-            }
-            $path = 'storage/' . $request->file('hero_image_file')->store('banners', 'public');
-            SiteSetting::setValue('hero_image', $path);
+        if (!empty($validated['transformation_title'])) {
+            SiteSetting::setValue('transformation_title', $validated['transformation_title']);
+        }
+        if (!empty($validated['transformation_subtitle'])) {
+            SiteSetting::setValue('transformation_subtitle', $validated['transformation_subtitle']);
         }
 
-        return back()->with('admin_success', 'Homepage banner and promotional content updated.');
+        foreach ([
+            'hero_image_file' => 'hero_image',
+            'transformation_before_file' => 'transformation_before_image',
+            'transformation_after_file' => 'transformation_after_image',
+        ] as $inputKey => $settingKey) {
+            if ($request->hasFile($inputKey)) {
+                $old = SiteSetting::getValue($settingKey);
+                if ($old && str_starts_with($old, 'storage/')) {
+                    Storage::disk('public')->delete(substr($old, 8));
+                }
+                $path = 'storage/' . $request->file($inputKey)->store('banners', 'public');
+                SiteSetting::setValue($settingKey, $path);
+            }
+        }
+
+        return back()->with('admin_success', 'Homepage banner, transformation slider, and promotional content updated.');
     }
 }

@@ -14,7 +14,7 @@
                             <span class="rounded-circle bg-white d-inline-flex align-items-center justify-content-center" style="width: 30px; height: 30px; color: #C59B27;">
                                 <i class="bi bi-people"></i>
                             </span>
-                            <span class="small fw-semibold" style="color: #141E33;">Total Inquiries</span>
+                            <span class="small fw-semibold" style="color: #141E33;">Total Event Requests</span>
                         </div>
                         <div class="d-flex align-items-end justify-content-between">
                             <svg width="76" height="36" viewBox="0 0 76 36" fill="none" aria-hidden="true">
@@ -22,7 +22,7 @@
                             </svg>
                             <div class="text-end">
                                 <div class="h3 fw-bold mb-0" style="color: #141E33;">{{ $stats['total_inquiries'] }}</div>
-                                <div class="small text-muted" style="font-size: 0.72rem;">All leads</div>
+                                <div class="small text-muted" style="font-size: 0.72rem;">All bookings</div>
                             </div>
                         </div>
                     </div>
@@ -47,7 +47,7 @@
                             </svg>
                             <div class="text-end">
                                 <div class="h3 fw-bold mb-0" style="color: #141E33;">{{ $stats['confirmed_inquiries'] }}</div>
-                                <div class="small text-muted" style="font-size: 0.72rem;">{{ $stats['conversion_rate'] }}% conv.</div>
+                                <div class="small text-muted" style="font-size: 0.72rem;">{{ $stats['conversion_rate'] }}% confirmed</div>
                             </div>
                         </div>
                     </div>
@@ -57,17 +57,17 @@
                     <div class="rounded-4 p-3 h-100 shadow-sm" style="background-color: #EEF4FD;">
                         <div class="d-flex align-items-center gap-2 mb-3">
                             <span class="rounded-circle bg-white d-inline-flex align-items-center justify-content-center" style="width: 30px; height: 30px; color: #2B59C3;">
-                                <i class="bi bi-file-earmark-text"></i>
+                                <i class="bi bi-hourglass-split"></i>
                             </span>
-                            <span class="small fw-semibold" style="color: #141E33;">Quoted Leads</span>
+                            <span class="small fw-semibold" style="color: #141E33;">Pending Events</span>
                         </div>
                         <div class="d-flex align-items-end justify-content-between">
                             <svg width="76" height="36" viewBox="0 0 76 36" fill="none" aria-hidden="true">
                                 <polyline points="4,30 18,18 30,24 44,8 58,20 72,14" stroke="#2B59C3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                             <div class="text-end">
-                                <div class="h3 fw-bold mb-0" style="color: #141E33;">{{ $stats['quoted_inquiries'] }}</div>
-                                <div class="small text-muted" style="font-size: 0.72rem;">Active quotes</div>
+                                <div class="h3 fw-bold mb-0" style="color: #141E33;">{{ $stats['pending_inquiries'] }}</div>
+                                <div class="small text-muted" style="font-size: 0.72rem;">Awaiting review</div>
                             </div>
                         </div>
                     </div>
@@ -77,9 +77,9 @@
                     <div class="rounded-4 p-3 h-100 shadow-sm" style="background-color: #FDF0EF;">
                         <div class="d-flex align-items-center gap-2 mb-3">
                             <span class="rounded-circle bg-white d-inline-flex align-items-center justify-content-center" style="width: 30px; height: 30px; color: #C53030;">
-                                <i class="bi bi-hourglass-split"></i>
+                                <i class="bi bi-x-circle"></i>
                             </span>
-                            <span class="small fw-semibold" style="color: #141E33;">Pending Follow-up</span>
+                            <span class="small fw-semibold" style="color: #141E33;">Rejected / Closed</span>
                         </div>
                         <div class="d-flex align-items-end justify-content-between">
                             <svg width="76" height="36" viewBox="0 0 76 36" fill="none" aria-hidden="true">
@@ -90,8 +90,8 @@
                                 <rect x="62" y="10" width="6" height="22" rx="3" fill="#C53030" fill-opacity="0.9"/>
                             </svg>
                             <div class="text-end">
-                                <div class="h3 fw-bold mb-0" style="color: #141E33;">{{ $stats['pending_inquiries'] }}</div>
-                                <div class="small text-muted" style="font-size: 0.72rem;">Needs reply</div>
+                                <div class="h3 fw-bold mb-0" style="color: #141E33;">{{ $stats['rejected_inquiries'] }}</div>
+                                <div class="small text-muted" style="font-size: 0.72rem;">Declined or archived</div>
                             </div>
                         </div>
                     </div>
@@ -104,7 +104,7 @@
                 <div class="d-flex justify-content-between align-items-center mb-2">
                     <div>
                         <h2 class="h6 fw-bold mb-0" style="color: #141E33;">Analytics (Last 7 Days)</h2>
-                        <span class="small text-muted">Total vs Confirmed leads</span>
+                        <span class="small text-muted">Total vs Confirmed events</span>
                     </div>
                     <a href="{{ route('admin.analytics') }}" class="eb-text-link small">Open Full Analytics <i class="bi bi-arrow-right ms-1"></i></a>
                 </div>

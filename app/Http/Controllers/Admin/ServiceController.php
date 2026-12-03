@@ -30,6 +30,12 @@ class ServiceController extends Controller
     {
         $validated = $this->validateService($request, isNew: true);
         $imagePath = 'storage/' . $request->file('image_file')->store('services', 'public');
+        $gallery = [$imagePath];
+        if ($request->hasFile('gallery_files')) {
+            foreach ($request->file('gallery_files') as $file) {
+                $gallery[] = 'storage/' . $file->store('services/gallery', 'public');
+            }
+        }
 
         Service::create([
             'slug' => $this->uniqueSlug($validated['title']),
@@ -39,6 +45,7 @@ class ServiceController extends Controller
             'lead' => $validated['lead'] ?? $validated['description'],
             'overview' => $validated['overview'] ?? $validated['description'],
             'image' => $imagePath,
+            'gallery' => array_values(array_unique($gallery)),
             'deliverables' => $this->parseLines($validated['deliverables_text'] ?? ''),
             'ideal_for' => $this->parseLines($validated['ideal_for_text'] ?? ''),
             'is_published' => $request->boolean('is_published'),
@@ -65,6 +72,17 @@ class ServiceController extends Controller
             $imagePath = 'storage/' . $request->file('image_file')->store('services', 'public');
         }
 
+        $removePaths = (array) $request->input('remove_gallery', []);
+        $gallery = array_values(array_filter(
+            $service->gallery ?? [$imagePath],
+            static fn (string $path): bool => !in_array($path, $removePaths, true)
+        ));
+        if ($request->hasFile('gallery_files')) {
+            foreach ($request->file('gallery_files') as $file) {
+                $gallery[] = 'storage/' . $file->store('services/gallery', 'public');
+            }
+        }
+
         $service->update([
             'category' => $validated['category'],
             'title' => $validated['title'],
@@ -72,6 +90,7 @@ class ServiceController extends Controller
             'lead' => $validated['lead'] ?? $validated['description'],
             'overview' => $validated['overview'] ?? $validated['description'],
             'image' => $imagePath,
+            'gallery' => array_values(array_unique($gallery)),
             'deliverables' => $this->parseLines($validated['deliverables_text'] ?? ''),
             'ideal_for' => $this->parseLines($validated['ideal_for_text'] ?? ''),
             'is_published' => $request->boolean('is_published'),
@@ -103,6 +122,8 @@ class ServiceController extends Controller
             'ideal_for_text' => ['nullable', 'string', 'max:1000'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'image_file' => [$isNew ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'gallery_files' => ['nullable', 'array'],
+            'gallery_files.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ]);
     }
 

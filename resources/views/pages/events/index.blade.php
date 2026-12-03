@@ -15,7 +15,7 @@
         <div class="container">
             <div class="row g-4">
                 @foreach ($portfolioItems as $item)
-                    <div class="col-md-6 col-lg-4">
+                    <div class="col-md-6 col-lg-4 eb-reveal eb-reveal-delay-{{ min($loop->iteration, 3) }}">
                         <article class="eb-portfolio-card h-100">
                             <div class="eb-card-img-wrap eb-portfolio-img-wrap mb-3">
                                 <img src="{{ asset($item['image']) }}" alt="{{ $item['title'] }}" class="eb-card-img" loading="lazy">

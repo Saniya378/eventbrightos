@@ -14,6 +14,7 @@ class Service extends Model
         'lead',
         'overview',
         'image',
+        'gallery',
         'deliverables',
         'ideal_for',
         'is_published',
@@ -23,6 +24,7 @@ class Service extends Model
     protected function casts(): array
     {
         return [
+            'gallery' => 'array',
             'deliverables' => 'array',
             'ideal_for' => 'array',
             'is_published' => 'boolean',

@@ -4,12 +4,11 @@
             {{-- Brand Column --}}
             <div class="col-lg-4 col-md-6">
                 <a class="eb-brand d-inline-flex align-items-center gap-2 text-decoration-none mb-3" href="{{ route('home') }}">
-                    <span class="eb-brand-mark" aria-hidden="true">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" stroke="#C5A059" stroke-width="1.5" stroke-linejoin="round"/>
-                            <circle cx="12" cy="12" r="2.2" fill="#C5A059"/>
-                        </svg>
-                    </span>
+                    <img src="{{ asset('images/eventbrightos/eventbrightos-official-brand.jpg') }}"
+                         alt="Eventbrightos Official Logo"
+                         class="rounded-circle eb-brand-logo-img"
+                         width="42"
+                         height="42">
                     <span class="d-flex flex-column lh-1">
                         <span class="eb-brand-name">Eventbrightos</span>
                         <span class="eb-brand-tagline">EVENT PLANNING &amp; DESIGN</span>

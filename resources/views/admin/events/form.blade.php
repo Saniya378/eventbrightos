@@ -54,6 +54,24 @@
                     @endif
                 </div>
                 <div class="col-12">
+                    <label for="gallery_files" class="form-label eb-form-label">Additional Event Photos (Multiple allowed)</label>
+                    <input type="file" class="form-control eb-form-control" id="gallery_files" name="gallery_files[]" accept=".jpg,.jpeg,.png,.webp" multiple>
+                    @if ($event->exists && !empty($event->gallery))
+                        <div class="row g-2 mt-2">
+                            @foreach ($event->gallery as $gImg)
+                                <div class="col-4 col-sm-3">
+                                    <div class="border rounded p-1 text-center">
+                                        <img src="{{ asset($gImg) }}" alt="Event Gallery" class="rounded w-100 mb-1" style="height: 60px; object-fit: cover;">
+                                        <label class="small text-danger d-inline-flex align-items-center gap-1" style="font-size: 0.7rem;">
+                                            <input type="checkbox" name="remove_gallery[]" value="{{ $gImg }}"> Remove
+                                        </label>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+                <div class="col-12">
                     <div class="form-check">
                         <input class="form-check-input" type="checkbox" id="is_published" name="is_published" value="1" {{ old('is_published', $event->is_published) ? 'checked' : '' }}>
                         <label class="form-check-label small" for="is_published">Publish on public website</label>

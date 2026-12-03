@@ -4,13 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Admin — Eventbrightos')</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/eventbrightos/eventbrightos-official-brand.jpg') }}">
     <link href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/eventbrightos.css') }}" rel="stylesheet">
     <style>
         .eb-admin-shell { min-height: 100vh; background-color: var(--eb-cream); }
         .eb-admin-sidebar {
-            width: 250px;
+            width: 268px;
             background-color: var(--eb-navy-deep);
             color: var(--eb-white);
             flex-shrink: 0;
@@ -59,9 +60,12 @@
         {{-- Sidebar --}}
         <aside class="eb-admin-sidebar p-3 p-lg-4 d-flex flex-column justify-content-between">
             <div>
-                <a href="{{ route('admin.dashboard') }}" class="d-flex align-items-center gap-2 text-decoration-none mb-4 pb-3 border-bottom border-secondary border-opacity-25">
-                    <span class="eb-brand-name text-white fs-5">Eventbrightos</span>
-                    <span class="badge bg-warning text-dark ms-auto" style="font-size: 0.65rem;">ADMIN</span>
+                <a href="{{ route('admin.dashboard') }}" class="d-flex align-items-center gap-3 text-decoration-none mb-4 pb-3 border-bottom border-secondary border-opacity-25">
+                    <img src="{{ asset('images/eventbrightos/eventbrightos-official-brand.jpg') }}" alt="Eventbrightos" class="rounded-circle flex-shrink-0" width="44" height="44" style="object-fit: cover;">
+                    <span class="d-flex flex-column align-items-start lh-sm">
+                        <span class="eb-brand-name text-white fs-5">Eventbrightos</span>
+                        <span class="badge bg-warning text-dark mt-1" style="font-size: 0.65rem; letter-spacing: 0.08em;">ADMIN</span>
+                    </span>
                 </a>
 
                 <nav class="d-flex flex-row flex-lg-column flex-wrap gap-1">
@@ -91,6 +95,9 @@
                     </a>
                     <a href="{{ route('admin.testimonials.index') }}" class="eb-admin-nav-link {{ request()->routeIs('admin.testimonials.*') ? 'active' : '' }}">
                         <i class="bi bi-chat-quote"></i><span>Testimonials</span>
+                    </a>
+                    <a href="{{ route('admin.content.edit') }}" class="eb-admin-nav-link {{ request()->routeIs('admin.content.*') ? 'active' : '' }}">
+                        <i class="bi bi-sliders"></i><span>Site Content</span>
                     </a>
                     @if (auth()->user()?->role === 'admin')
                         <a href="{{ route('admin.staff.index') }}" class="eb-admin-nav-link {{ request()->routeIs('admin.staff.*') ? 'active' : '' }}">

@@ -14,6 +14,7 @@
             <div class="col-md-6 col-lg-4">
                 <div class="eb-contact-form-card shadow-sm">
                     <div class="text-center mb-4">
+                        <img src="{{ asset('images/eventbrightos/eventbrightos-official-brand.jpg') }}" alt="Eventbrightos Logo" class="rounded-circle mb-2 border" width="64" height="64" style="object-fit: cover;">
                         <p class="eb-eyebrow mb-1">EVENTBRIGHTOS</p>
                         <h1 class="eb-modal-title mb-1">Admin Sign In</h1>
                         <p class="small text-muted mb-0">Manage inquiries, events, photos, and videos.</p>

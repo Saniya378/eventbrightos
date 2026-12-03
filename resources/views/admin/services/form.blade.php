@@ -45,8 +45,26 @@
                     <input type="number" class="form-control eb-form-control" id="sort_order" name="sort_order" value="{{ old('sort_order', $service->sort_order ?? 0) }}" min="0">
                 </div>
                 <div class="col-md-8">
-                    <label for="image_file" class="form-label eb-form-label">Service Image {{ $service->exists ? '(Optional)' : '*' }}</label>
+                    <label for="image_file" class="form-label eb-form-label">Cover Image {{ $service->exists ? '(Optional)' : '*' }}</label>
                     <input type="file" class="form-control eb-form-control" id="image_file" name="image_file" accept=".jpg,.jpeg,.png,.webp" {{ $service->exists ? '' : 'required' }}>
+                </div>
+                <div class="col-12">
+                    <label for="gallery_files" class="form-label eb-form-label">Additional Gallery Photos (Multiple allowed)</label>
+                    <input type="file" class="form-control eb-form-control" id="gallery_files" name="gallery_files[]" accept=".jpg,.jpeg,.png,.webp" multiple>
+                    @if ($service->exists && !empty($service->gallery))
+                        <div class="row g-2 mt-2">
+                            @foreach ($service->gallery as $gImg)
+                                <div class="col-4 col-sm-3">
+                                    <div class="border rounded p-1 text-center">
+                                        <img src="{{ asset($gImg) }}" alt="Gallery" class="rounded w-100 mb-1" style="height: 60px; object-fit: cover;">
+                                        <label class="small text-danger d-inline-flex align-items-center gap-1" style="font-size: 0.7rem;">
+                                            <input type="checkbox" name="remove_gallery[]" value="{{ $gImg }}"> Remove
+                                        </label>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
                 <div class="col-12">
                     <div class="form-check">

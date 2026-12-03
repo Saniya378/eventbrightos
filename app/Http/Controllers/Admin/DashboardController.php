@@ -24,6 +24,7 @@ class DashboardController extends Controller
         $confirmedInquiries = Inquiry::where('status', 'confirmed')->count();
         $quotedInquiries = Inquiry::where('status', 'quoted')->count();
         $pendingInquiries = Inquiry::where('status', 'pending')->count();
+        $rejectedInquiries = Inquiry::whereIn('status', ['rejected', 'archived'])->count();
 
         $statusBreakdown = Inquiry::select('status', DB::raw('COUNT(*) as total'))
             ->groupBy('status')
@@ -62,6 +63,7 @@ class DashboardController extends Controller
                 'pending_inquiries' => $pendingInquiries,
                 'quoted_inquiries' => $quotedInquiries,
                 'confirmed_inquiries' => $confirmedInquiries,
+                'rejected_inquiries' => $rejectedInquiries,
                 'conversion_rate' => $totalInquiries > 0 ? round(($confirmedInquiries / $totalInquiries) * 100, 1) : 0,
                 'published_events' => Event::where('is_published', true)->count(),
                 'published_services' => Service::where('is_published', true)->count(),

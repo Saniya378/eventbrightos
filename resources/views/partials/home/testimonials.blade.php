@@ -1,6 +1,6 @@
 <section class="eb-section eb-bg-white" id="testimonials">
     <div class="container">
-        <div class="row align-items-end mb-5 g-3">
+        <div class="row align-items-end mb-5 g-3 eb-reveal">
             <div class="col-lg-8">
                 <p class="eb-eyebrow mb-2">CLIENT STORIES</p>
                 <h2 class="eb-section-title mb-2">Experiences worth talking about.</h2>

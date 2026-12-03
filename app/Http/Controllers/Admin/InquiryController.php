@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class InquiryController extends Controller
 {
-    public const STATUSES = ['pending', 'contacted', 'quoted', 'confirmed', 'archived'];
+    public const STATUSES = ['pending', 'contacted', 'quoted', 'confirmed', 'rejected', 'archived'];
 
     public function index(Request $request): View
     {
@@ -35,7 +35,7 @@ class InquiryController extends Controller
     public function updateStatus(Request $request, Inquiry $inquiry): RedirectResponse
     {
         $validated = $request->validate([
-            'status' => ['required', 'in:pending,contacted,quoted,confirmed,archived'],
+            'status' => ['required', 'in:pending,contacted,quoted,confirmed,rejected,archived'],
             'assigned_to' => ['nullable', 'string', 'max:120'],
             'quoted_amount' => ['nullable', 'string', 'max:80'],
             'admin_notes' => ['nullable', 'string', 'max:1000'],

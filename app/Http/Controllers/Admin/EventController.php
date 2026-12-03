@@ -32,6 +32,12 @@ class EventController extends Controller
 
         $imagePath = $request->file('image_file')->store('events', 'public');
         $slug = $this->uniqueSlug($validated['title']);
+        $gallery = ['storage/' . $imagePath];
+        if ($request->hasFile('gallery_files')) {
+            foreach ($request->file('gallery_files') as $file) {
+                $gallery[] = 'storage/' . $file->store('events/gallery', 'public');
+            }
+        }
 
         Event::create([
             'slug' => $slug,
@@ -39,6 +45,7 @@ class EventController extends Controller
             'title' => $validated['title'],
             'subtitle' => $validated['subtitle'] ?? null,
             'image' => 'storage/' . $imagePath,
+            'gallery' => array_values(array_unique($gallery)),
             'format' => $validated['format'] ?? null,
             'focus' => $validated['focus'] ?? null,
             'summary' => $validated['summary'],
@@ -67,11 +74,23 @@ class EventController extends Controller
             $imagePath = 'storage/' . $request->file('image_file')->store('events', 'public');
         }
 
+        $removePaths = (array) $request->input('remove_gallery', []);
+        $gallery = array_values(array_filter(
+            $event->gallery ?? [$imagePath],
+            static fn (string $path): bool => !in_array($path, $removePaths, true)
+        ));
+        if ($request->hasFile('gallery_files')) {
+            foreach ($request->file('gallery_files') as $file) {
+                $gallery[] = 'storage/' . $file->store('events/gallery', 'public');
+            }
+        }
+
         $event->update([
             'category' => $validated['category'],
             'title' => $validated['title'],
             'subtitle' => $validated['subtitle'] ?? null,
             'image' => $imagePath,
+            'gallery' => array_values(array_unique($gallery)),
             'format' => $validated['format'] ?? null,
             'focus' => $validated['focus'] ?? null,
             'summary' => $validated['summary'],
@@ -105,6 +124,8 @@ class EventController extends Controller
             'highlights_text' => ['nullable', 'string', 'max:2000'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'image_file' => [$isNew ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'gallery_files' => ['nullable', 'array'],
+            'gallery_files.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
         ]);
     }
 

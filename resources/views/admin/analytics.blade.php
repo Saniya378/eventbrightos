@@ -56,7 +56,7 @@
                             <span class="rounded-circle bg-white d-inline-flex align-items-center justify-content-center" style="width: 30px; height: 30px; color: #C59B27;">
                                 <i class="bi bi-people"></i>
                             </span>
-                            <span class="small fw-semibold" style="color: #141E33;">Total Inquiries</span>
+                            <span class="small fw-semibold" style="color: #141E33;">Total Event Requests</span>
                         </div>
                         <div class="d-flex align-items-end justify-content-between">
                             <svg width="78" height="40" viewBox="0 0 78 40" fill="none" aria-hidden="true">
@@ -107,7 +107,7 @@
                             <span class="rounded-circle bg-white d-inline-flex align-items-center justify-content-center" style="width: 30px; height: 30px; color: #2B59C3;">
                                 <i class="bi bi-file-earmark-text"></i>
                             </span>
-                            <span class="small fw-semibold" style="color: #141E33;">Quoted Leads</span>
+                            <span class="small fw-semibold" style="color: #141E33;">Quoted Events</span>
                         </div>
                         <div class="d-flex align-items-end justify-content-between">
                             <svg width="78" height="40" viewBox="0 0 78 40" fill="none" aria-hidden="true">
@@ -130,7 +130,7 @@
                             <span class="rounded-circle bg-white d-inline-flex align-items-center justify-content-center" style="width: 30px; height: 30px; color: #C53030;">
                                 <i class="bi bi-hourglass-split"></i>
                             </span>
-                            <span class="small fw-semibold" style="color: #141E33;">Pending Follow-up</span>
+                            <span class="small fw-semibold" style="color: #141E33;">Pending Events</span>
                         </div>
                         <div class="d-flex align-items-end justify-content-between">
                             <svg width="78" height="40" viewBox="0 0 78 40" fill="none" aria-hidden="true">
@@ -157,7 +157,7 @@
             <div class="bg-white rounded-4 p-4 border shadow-sm h-100">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h2 class="h6 fw-bold mb-0" style="color: #141E33;">Top Requested Event Types</h2>
-                    <span class="small text-muted">{{ $summary['total_inquiries'] }} total leads</span>
+                    <span class="small text-muted">{{ $summary['total_inquiries'] }} total bookings</span>
                 </div>
 
                 @php $maxTotal = max(1, $summary['total_inquiries']); @endphp
@@ -293,7 +293,7 @@
                             {{ $summary['quoted_pipeline'] > 0 ? 'PKR ' . number_format($summary['quoted_pipeline'] / 1000) . 'k' : $summary['total_inquiries'] }}
                         </text>
                         <text x="60" y="71" text-anchor="middle" font-size="8" fill="#646D7E">
-                            {{ $summary['quoted_pipeline'] > 0 ? 'Quoted' : 'Total Leads' }}
+                            {{ $summary['quoted_pipeline'] > 0 ? 'Quoted' : 'Total Events' }}
                         </text>
                     </svg>
                 </div>
