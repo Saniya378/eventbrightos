@@ -51,6 +51,14 @@ class AdminDashboardTest extends TestCase
 
         // Dashboard & all admin pages
         $this->get('/admin')->assertStatus(200);
+        $this->get('/admin/analytics')->assertStatus(200)
+            ->assertSee('Inquiries Analytics')
+            ->assertSee('Monthly Growth')
+            ->assertSee('Today vs Yesterday')
+            ->assertSee('This Week vs Last Week')
+            ->assertSee('This Month vs Last Month');
+        $this->get('/admin/analytics?range=7d')->assertStatus(200);
+        $this->get('/admin/analytics?range=all')->assertStatus(200);
         $this->get('/admin/inquiries')->assertStatus(200);
         $this->get('/admin/events')->assertStatus(200);
         $this->get('/admin/gallery')->assertStatus(200);
@@ -87,6 +95,14 @@ class AdminDashboardTest extends TestCase
 
         $this->assertDatabaseHas('videos', ['youtube_id' => 'DPxQGUQkTsk', 'is_published' => true]);
         $video = Video::where('youtube_id', 'DPxQGUQkTsk')->firstOrFail();
+        $this->put("/admin/videos/{$video->id}", [
+            'youtube_url' => 'DPxQGUQkTsk',
+            'title' => 'Updated Highlight 1',
+            'category' => 'Stage & Decoration',
+            'source_caption' => 'Updated Caption',
+        ])->assertRedirect();
+        $this->assertDatabaseHas('videos', ['id' => $video->id, 'title' => 'Updated Highlight 1']);
+
         $this->patch("/admin/videos/{$video->id}/toggle")->assertRedirect();
         $this->assertDatabaseHas('videos', ['id' => $video->id, 'is_published' => false]);
 
@@ -117,7 +133,7 @@ class AdminDashboardTest extends TestCase
     {
         Mail::fake();
 
-        $admin = User::factory()->create(['is_admin' => true]);
+        $admin = User::factory()->create(['is_admin' => true, 'role' => 'admin']);
 
         // Customer submits consultation inquiry with location
         $this->post('/contact', [
@@ -135,11 +151,18 @@ class AdminDashboardTest extends TestCase
         // Admin receives database notification
         $this->assertCount(1, $admin->fresh()->unreadNotifications);
 
-        // Admin views analytics dashboard & marks notifications read
+        // Admin views Overview dashboard & marks notifications read
         $this->actingAs($admin)->get('/admin')
             ->assertStatus(200)
-            ->assertSee('Inquiries by Status')
-            ->assertSee('Popular Event Types')
+            ->assertSee('Analytics (Last 7 Days)')
+            ->assertSee('Manage Inquiries')
+            ->assertSee('Manage Events')
+            ->assertSee('Manage Services')
+            ->assertSee('Manage Packages')
+            ->assertSee('Manage Photo Gallery')
+            ->assertSee('Manage Video Gallery')
+            ->assertDontSee('Moderate Testimonials')
+            ->assertDontSee('Manage Staff')
             ->assertSee('Gilgit Serena Hotel');
 
         $this->actingAs($admin)->post('/admin/notifications/read')->assertRedirect();
@@ -184,7 +207,7 @@ class AdminDashboardTest extends TestCase
         $this->get('/testimonials')->assertStatus(200)->assertDontSee('Everything was organized seamlessly');
 
         // Admin approves & publishes it
-        $admin = User::factory()->create(['is_admin' => true]);
+        $admin = User::factory()->create(['is_admin' => true, 'role' => 'admin']);
         $testimonial = Testimonial::where('author_name', 'Ayesha & Hamza')->firstOrFail();
 
         $this->actingAs($admin)->get('/admin/testimonials')->assertStatus(200)->assertSee('Pending Approval');

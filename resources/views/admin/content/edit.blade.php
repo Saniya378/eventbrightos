@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('title', 'Homepage Content — Admin')
-@section('page_title', 'Homepage Banners &amp; Promotional Content')
+@section('page_title', 'Homepage Banners & Promotional Content')
 
 @section('content')
     <div class="eb-stat-card" style="max-width: 780px;">

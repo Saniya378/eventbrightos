@@ -68,11 +68,16 @@
                                         </form>
                                     </td>
                                     <td class="text-end">
-                                        <form action="{{ route('admin.videos.destroy', $video) }}" method="POST" onsubmit="return confirm('Remove this video?');">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
-                                        </form>
+                                        <div class="d-inline-flex gap-1">
+                                            <button type="button" class="btn btn-sm btn-outline-dark" data-bs-toggle="modal" data-bs-target="#editVideoModal-{{ $video->id }}" title="Edit video">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <form action="{{ route('admin.videos.destroy', $video) }}" method="POST" onsubmit="return confirm('Remove this video?');">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete video"><i class="bi bi-trash"></i></button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach
@@ -82,4 +87,44 @@
             </div>
         </div>
     </div>
+
+    {{-- Edit Video Modals --}}
+    @foreach ($videos as $video)
+        <div class="modal fade" id="editVideoModal-{{ $video->id }}" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content eb-modal-content">
+                    <div class="modal-header border-0 pb-0">
+                        <h5 class="modal-title h6 fw-bold" style="color: var(--eb-navy);">Edit Video</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form action="{{ route('admin.videos.update', $video) }}" method="POST">
+                            @csrf
+                            @method('PUT')
+                            <div class="mb-3">
+                                <label class="form-label eb-form-label">YouTube URL or ID *</label>
+                                <input type="text" class="form-control eb-form-control" name="youtube_url" value="{{ $video->youtube_id }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label eb-form-label">Display Title *</label>
+                                <input type="text" class="form-control eb-form-control" name="title" value="{{ $video->title }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label eb-form-label">Category *</label>
+                                <input type="text" class="form-control eb-form-control" name="category" value="{{ $video->category }}" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label eb-form-label">Short Caption</label>
+                                <input type="text" class="form-control eb-form-control" name="source_caption" value="{{ $video->source_caption }}">
+                            </div>
+                            <div class="d-flex justify-content-end gap-2">
+                                <button type="button" class="btn btn-sm eb-btn-outline-dark" data-bs-dismiss="modal">Cancel</button>
+                                <button type="submit" class="btn btn-sm eb-btn-gold">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endforeach
 @endsection

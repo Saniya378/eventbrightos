@@ -61,6 +61,9 @@
                         <a class="nav-link eb-nav-link {{ request()->routeIs('packages') ? 'active' : '' }}" href="{{ route('packages') }}">Packages</a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link eb-nav-link {{ request()->routeIs('testimonials*') ? 'active' : '' }}" href="{{ route('testimonials') }}">Reviews</a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link eb-nav-link {{ request()->routeIs('contact*') ? 'active' : '' }}" href="{{ route('contact') }}">Contact</a>
                     </li>
                 </ul>

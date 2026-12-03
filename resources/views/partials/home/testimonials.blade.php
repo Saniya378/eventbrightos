@@ -1,11 +1,18 @@
 <section class="eb-section eb-bg-white" id="testimonials">
     <div class="container">
-        <div class="mb-5">
-            <p class="eb-eyebrow mb-2">CLIENT STORIES</p>
-            <h2 class="eb-section-title mb-2">Experiences worth talking about.</h2>
-            <p class="eb-section-subtitle mb-0">
-                Kind words from the hosts, couples, and teams we&rsquo;ve had the privilege to serve.
-            </p>
+        <div class="row align-items-end mb-5 g-3">
+            <div class="col-lg-8">
+                <p class="eb-eyebrow mb-2">CLIENT STORIES</p>
+                <h2 class="eb-section-title mb-2">Experiences worth talking about.</h2>
+                <p class="eb-section-subtitle mb-0">
+                    Kind words from the hosts, couples, and teams we&rsquo;ve had the privilege to serve.
+                </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="{{ route('testimonials') }}" class="eb-text-link">
+                    All reviews &amp; submit feedback <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
         </div>
 
         <div class="row g-4">

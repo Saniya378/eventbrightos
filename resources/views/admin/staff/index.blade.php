@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('title', 'Staff Accounts — Admin')
-@section('page_title', 'Staff Accounts &amp; Permissions')
+@section('page_title', 'Staff Accounts & Permissions')
 
 @section('content')
     <div class="row g-4">

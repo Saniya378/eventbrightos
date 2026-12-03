@@ -66,7 +66,10 @@
 
                 <nav class="d-flex flex-row flex-lg-column flex-wrap gap-1">
                     <a href="{{ route('admin.dashboard') }}" class="eb-admin-nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                        <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+                        <i class="bi bi-speedometer2"></i><span>Overview</span>
+                    </a>
+                    <a href="{{ route('admin.analytics') }}" class="eb-admin-nav-link {{ request()->routeIs('admin.analytics') ? 'active' : '' }}">
+                        <i class="bi bi-bar-chart-line"></i><span>Analytics</span>
                     </a>
                     <a href="{{ route('admin.inquiries.index') }}" class="eb-admin-nav-link {{ request()->routeIs('admin.inquiries.*') ? 'active' : '' }}">
                         <i class="bi bi-envelope-paper"></i><span>Inquiries</span>
@@ -88,9 +91,6 @@
                     </a>
                     <a href="{{ route('admin.testimonials.index') }}" class="eb-admin-nav-link {{ request()->routeIs('admin.testimonials.*') ? 'active' : '' }}">
                         <i class="bi bi-chat-quote"></i><span>Testimonials</span>
-                    </a>
-                    <a href="{{ route('admin.content.edit') }}" class="eb-admin-nav-link {{ request()->routeIs('admin.content.*') ? 'active' : '' }}">
-                        <i class="bi bi-layout-text-window"></i><span>Homepage Content</span>
                     </a>
                     @if (auth()->user()?->role === 'admin')
                         <a href="{{ route('admin.staff.index') }}" class="eb-admin-nav-link {{ request()->routeIs('admin.staff.*') ? 'active' : '' }}">
@@ -156,12 +156,31 @@
                         </div>
                     </div>
 
-                    <span class="small text-muted d-none d-sm-inline">{{ auth()->user()->name ?? 'Admin' }}</span>
-                    <a href="{{ route('home') }}" target="_blank" class="btn btn-sm eb-btn-outline-dark d-lg-none">Public Site</a>
-                    <form action="{{ route('admin.logout') }}" method="POST" class="d-lg-none">
-                        @csrf
-                        <button type="submit" class="btn btn-sm btn-outline-danger">Logout</button>
-                    </form>
+                    {{-- Admin Account Dropdown --}}
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-dark dropdown-toggle d-inline-flex align-items-center gap-2" type="button" id="ebAdminUserMenu" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle"></i>
+                            <span>{{ auth()->user()?->role === 'admin' ? 'Admin' : (auth()->user()->name ?? 'Staff') }}</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="ebAdminUserMenu">
+                            <li>
+                                <a class="dropdown-item small d-flex align-items-center gap-2" href="{{ route('home') }}" target="_blank" rel="noopener noreferrer">
+                                    <i class="bi bi-box-arrow-up-right eb-text-gold"></i>
+                                    <span>View Public Site</span>
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider my-1"></li>
+                            <li>
+                                <form action="{{ route('admin.logout') }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item small text-danger d-flex align-items-center gap-2">
+                                        <i class="bi bi-box-arrow-right"></i>
+                                        <span>Logout</span>
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </header>
 

@@ -19,7 +19,7 @@ class EventbrightosSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'admin@eventbrightos.local'],
             [
-                'name' => 'Eventbrightos Admin',
+                'name' => 'Admin',
                 'password' => 'Eventbrightos@2026',
                 'is_admin' => true,
                 'role' => 'admin',

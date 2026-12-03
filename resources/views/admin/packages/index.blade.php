@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('title', 'Packages — Admin')
-@section('page_title', 'Packages &amp; Pricing')
+@section('page_title', 'Packages & Pricing')
 
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-4">

@@ -58,6 +58,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware(['auth', 'admin'])->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/analytics', [DashboardController::class, 'analytics'])->name('analytics');
         Route::post('/notifications/read', [DashboardController::class, 'markNotificationsRead'])->name('notifications.read');
 
         // Inquiries & CSV Export
@@ -94,6 +95,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Video Gallery
         Route::get('/videos', [VideoController::class, 'index'])->name('videos.index');
         Route::post('/videos', [VideoController::class, 'store'])->name('videos.store');
+        Route::put('/videos/{video}', [VideoController::class, 'update'])->name('videos.update');
         Route::patch('/videos/{video}/toggle', [VideoController::class, 'toggle'])->name('videos.toggle');
         Route::delete('/videos/{video}', [VideoController::class, 'destroy'])->name('videos.destroy');
 

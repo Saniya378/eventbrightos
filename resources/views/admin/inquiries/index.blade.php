@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('title', 'Inquiries — Admin')
-@section('page_title', 'Quotation &amp; Inquiry Workflow')
+@section('page_title', 'Quotation & Inquiry Workflow')
 
 @section('content')
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
