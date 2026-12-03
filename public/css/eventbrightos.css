@@ -1070,62 +1070,6 @@ html {
     z-index: 2;
 }
 
-/* Hero Interactive Quick-Quote Bar */
-.eb-quick-quote-wrap {
-    max-width: 960px;
-}
-
-.eb-quick-quote-bar {
-    background: rgba(16, 24, 41, 0.78);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(207, 174, 108, 0.35);
-    border-radius: 8px;
-    padding: 1rem 1.2rem;
-    box-shadow: 0 18px 40px rgba(10, 16, 28, 0.35);
-}
-
-.eb-quick-quote-label {
-    display: block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--eb-gold);
-    margin-bottom: 0.35rem;
-}
-
-.eb-quick-quote-input {
-    background-color: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: var(--eb-white);
-    font-size: 0.88rem;
-    border-radius: 4px;
-    padding: 0.58rem 0.8rem;
-}
-
-.eb-quick-quote-input::placeholder {
-    color: rgba(255, 255, 255, 0.58);
-}
-
-.eb-quick-quote-input:focus {
-    background-color: rgba(255, 255, 255, 0.14);
-    border-color: var(--eb-gold);
-    color: var(--eb-white);
-    box-shadow: 0 0 0 0.2rem rgba(207, 174, 108, 0.22);
-}
-
-.eb-quick-quote-input option {
-    background-color: var(--eb-navy);
-    color: var(--eb-white);
-}
-
-.eb-quick-quote-btn {
-    padding-top: 0.62rem;
-    padding-bottom: 0.62rem;
-    white-space: nowrap;
-}
-
 /* Scroll-Reveal Animations & Warm Card Micro-Interactions */
 .eb-reveal {
     opacity: 0;

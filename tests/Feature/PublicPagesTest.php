@@ -207,6 +207,7 @@ class PublicPagesTest extends TestCase
         $this->get('/')
             ->assertStatus(200)
             ->assertDontSee('eb-whatsapp-float')
+            ->assertDontSee('eb-quick-quote-bar')
             ->assertSee('eb-hero-live-pill')
             ->assertSee('eb-celebration-marquee')
             ->assertSee('homeServiceFilters')
@@ -214,8 +215,6 @@ class PublicPagesTest extends TestCase
             ->assertSee('ebCompareWrap')
             ->assertSee('ebMoodTabs')
             ->assertSee('ebEstOccasion')
-            ->assertSee('eb-quick-quote-bar')
-            ->assertSee('Get Free Quote')
             ->assertSee('eb-reveal');
 
         foreach ([

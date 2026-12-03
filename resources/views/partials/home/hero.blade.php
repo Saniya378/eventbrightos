@@ -46,34 +46,5 @@
                 </p>
             </div>
         </div>
-
-        <div class="eb-quick-quote-wrap mt-4 mt-lg-5">
-            <form action="{{ route('contact') }}" method="GET" class="eb-quick-quote-bar">
-                <div class="row g-2 g-md-3 align-items-end">
-                    <div class="col-md-4 col-lg-3">
-                        <label for="heroEventType" class="eb-quick-quote-label">Celebration Type</label>
-                        <select id="heroEventType" name="event_type" class="form-select eb-quick-quote-input">
-                            <option value="">Select Event Type</option>
-                            @foreach (\App\Support\EventData::services() as $srv)
-                                <option value="{{ $srv['title'] }}">{{ $srv['title'] }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="col-6 col-md-3 col-lg-2">
-                        <label for="heroGuests" class="eb-quick-quote-label">Expected Guests</label>
-                        <input type="number" id="heroGuests" name="expected_guests" min="1" max="50000" class="form-control eb-quick-quote-input" placeholder="e.g. 200">
-                    </div>
-                    <div class="col-6 col-md-5 col-lg-4">
-                        <label for="heroLocation" class="eb-quick-quote-label">Venue / City</label>
-                        <input type="text" id="heroLocation" name="event_location" class="form-control eb-quick-quote-input" placeholder="e.g. Gilgit, Serena Hotel">
-                    </div>
-                    <div class="col-12 col-lg-3">
-                        <button type="submit" class="btn eb-btn-gold w-100 eb-quick-quote-btn">
-                            Get Free Quote <i class="bi bi-arrow-right ms-1"></i>
-                        </button>
-                    </div>
-                </div>
-            </form>
-        </div>
     </div>
 </section>
