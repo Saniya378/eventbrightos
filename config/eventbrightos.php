@@ -11,8 +11,8 @@ return [
     'youtube_url' => 'https://www.youtube.com/@eventbrightos',
     'youtube_label' => 'youtube.com/@eventbrightos',
 
-    // Set to an authentic company email address when provided by the business owner.
-    'email' => null,
+    // Official business email address
+    'email' => 'eventbritoses@gmail.com',
 
     // WhatsApp direct chat button configuration
     'whatsapp_enabled' => true,

@@ -40,6 +40,12 @@
                             View Our Events
                         </a>
                     </div>
+                    @if (config('eventbrightos.email'))
+                        <p class="small text-muted mt-3 mb-0">
+                            <i class="bi bi-envelope eb-text-gold me-1"></i>
+                            Direct inquiries: <a href="mailto:{{ config('eventbrightos.email') }}" class="text-decoration-none fw-semibold" style="color: var(--eb-navy);">{{ config('eventbrightos.email') }}</a>
+                        </p>
+                    @endif
                 </div>
             </div>
         </div>

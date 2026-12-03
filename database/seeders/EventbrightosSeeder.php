@@ -16,11 +16,12 @@ class EventbrightosSeeder extends Seeder
     public function run(): void
     {
         // 1. Default Admin Account
+        User::where('email', 'admin@eventbrightos.local')->delete();
         User::updateOrCreate(
-            ['email' => 'admin@eventbrightos.local'],
+            ['email' => 'eventbritoses@gmail.com'],
             [
                 'name' => 'Admin',
-                'password' => 'Eventbrightos@2026',
+                'password' => 'Event.12',
                 'is_admin' => true,
                 'role' => 'admin',
             ]
